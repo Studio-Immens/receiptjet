@@ -1,12 +1,13 @@
 === SI Print Receipts - POS Receipt & Thermal Printer for WooCommerce ===
-Contributors: innovazioneweb
-Tags: woocommerce receipt, pos receipt, thermal printer, order print, receipt printer
+Contributors: studioimmens
+Tags: woocommerce receipt, pos receipt, thermal printer, order print, receipt printer, kitchen printer, restaurant printing
 Requires at least: 5.8
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
+Requires Plugins: woocommerce
 WC requires at least: 6.0
 WC tested up to: 9.0
 
@@ -29,15 +30,21 @@ SI Print Receipts transforms your WooCommerce orders into clean, professional PO
 * **Shortcode support** - Use `[wooprint_receipt]` anywhere on your site
 * **HPOS compatible** - Full support for WooCommerce High-Performance Order Storage
 * **Print preview** - Preview receipts before printing
+* **Auto-print rules** - Automatically print receipts when orders are placed or status changes
+* **Multi-user queue** - Print jobs are queued and delivered to assigned staff browsers
 * **Translation ready** - English and Italian included
 
 = Perfect For =
 
 * Retail stores using WooCommerce as POS
-* Restaurants and bars
+* Restaurants and bars using table management plugins
 * Coffee shops and cafes
 * Pop-up shops and market stalls
 * Any WooCommerce store wanting professional receipts
+
+= Integration =
+
+SI Print Receipts integrates seamlessly with Studio Immens Quick Order for restaurant table management. The PRO version adds direct ESC/POS printing to thermal printers over network, USB, or serial connection.
 
 == Installation ==
 
@@ -46,7 +53,8 @@ SI Print Receipts transforms your WooCommerce orders into clean, professional PO
 3. Click Install Now, then Activate
 4. Go to WooCommerce > SI Print Receipts to configure your settings
 5. Upload your logo and customize header/footer text
-6. Start printing receipts directly from your order pages
+6. Create printers and auto-print rules under WooCommerce > Printers
+7. Start printing receipts directly from your order pages
 
 == Frequently Asked Questions ==
 
@@ -70,14 +78,29 @@ Yes. SI Print Receipts fully supports WooCommerce High-Performance Order Storage
 
 Yes. You can upload your logo, add header/footer text, choose which columns to display, and set the paper width.
 
+= What is auto-print? =
+
+Create print rules that automatically print receipts when a new order is placed or when an order status changes. Staff browsers poll for pending jobs and print them automatically.
+
+= Does it work with Quick Order? =
+
+Yes. SI Print Receipts integrates with Studio Immens Quick Order for complete restaurant ordering and printing.
+
 == Screenshots ==
 
 1. WooCommerce order list with print buttons
 2. Order detail page with receipt meta box
 3. Settings page with all configuration options
 4. Sample printed receipt preview
+5. Print rules configuration for auto-printing
 
 == Changelog ==
+
+= 1.0.1 =
+* Fixed: Uninstall cleanup now removes queue table, posts, and post meta
+* Fixed: Removed PRO upsell labels from dropdowns for WordPress.org compliance
+* Improved: Enhanced compatibility with Quick Order PRO for automatic printing
+* Added: `get_pending_for_node()` method for Print Node support
 
 = 1.0.0 =
 * Initial release
@@ -88,9 +111,11 @@ Yes. You can upload your logo, add header/footer text, choose which columns to d
 * Configurable table columns
 * 58mm and 80mm paper support
 * Shortcode support
+* Auto-print rules engine
+* Multi-user print queue
 * HPOS compatible
 
 == Upgrade Notice ==
 
-= 1.0.0 =
-Initial release. No upgrade required.
+= 1.0.1 =
+Enhanced uninstall cleanup and WordPress.org compliance fixes.

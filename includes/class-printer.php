@@ -80,13 +80,8 @@ class WooPrint_Printer {
                         <option value="browser" <?php selected( $connection, 'browser' ); ?>>
                             <?php esc_html_e( 'Browser (opens print dialog)', 'si-wooprint-receipts' ); ?>
                         </option>
-                        <option value="network" <?php selected( $connection, 'network' ); ?> disabled>
-                            <?php esc_html_e( 'Network ESC/POS (PRO)', 'si-wooprint-receipts' ); ?>
-                        </option>
-                        <option value="usb" <?php selected( $connection, 'usb' ); ?> disabled>
-                            <?php esc_html_e( 'USB/Print Node (PRO)', 'si-wooprint-receipts' ); ?>
-                        </option>
                     </select>
+                    <p class="description"><?php esc_html_e( 'Additional connection types (Network ESC/POS, USB) available in the PRO version.', 'si-wooprint-receipts' ); ?></p>
                 </td>
             </tr>
             <tr>

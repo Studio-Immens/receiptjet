@@ -64,8 +64,22 @@ class WooPrint_Queue {
         global $wpdb;
 
         $printer_users = WooPrint_Printer::get_users_for_printer( $printer_id );
-        if ( empty( $printer_users ) ) {
+        $connection    = get_post_meta( $printer_id, '_wooprint_connection', true );
+        $is_node_print = in_array( $connection, array( 'network', 'usb' ), true );
+
+        if ( empty( $printer_users ) && ! $is_node_print ) {
             return false;
+        }
+
+        if ( $is_node_print ) {
+            $wpdb->insert( $this->table_name, array(
+                'order_id'   => intval( $order_id ),
+                'rule_id'    => intval( $rule_id ),
+                'printer_id' => intval( $printer_id ),
+                'user_id'    => 0,
+                'status'     => 'pending',
+                'created_at' => current_time( 'mysql' ),
+            ) );
         }
 
         foreach ( $printer_users as $user_id ) {
@@ -99,6 +113,25 @@ class WooPrint_Queue {
             $locked_since
         ) );
         // phpcs:enable
+    }
+
+    public function get_pending_for_node( $node_id ) {
+        global $wpdb;
+
+        $locked_since = gmdate( 'Y-m-d H:i:s', time() - self::LOCK_SECONDS );
+
+        return $wpdb->get_row( $wpdb->prepare(
+            "SELECT q.* FROM {$this->table_name} q
+             INNER JOIN {$wpdb->postmeta} pm ON q.printer_id = pm.post_id
+             WHERE pm.meta_key = '_wooprint_node_id'
+               AND pm.meta_value = %s
+               AND q.status = 'pending'
+               AND (q.locked_at IS NULL OR q.locked_at < %s)
+             ORDER BY q.id ASC
+             LIMIT 1",
+            $node_id,
+            $locked_since
+        ) );
     }
 
     public function lock_job( $job_id ) {

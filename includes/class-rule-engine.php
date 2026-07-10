@@ -173,19 +173,9 @@ class WooPrint_Rule_Engine {
                 </td>
             </tr>
             <tr>
-                <th scope="row"><?php esc_html_e( 'Product Categories (PRO)', 'si-wooprint-receipts' ); ?></th>
+                <th scope="row"><?php esc_html_e( 'Product Categories', 'si-wooprint-receipts' ); ?></th>
                 <td>
-                    <select name="wooprint_filter_categories[]" multiple style="min-width:250px;height:80px;" disabled>
-                        <?php
-                        $terms = get_terms( array( 'taxonomy' => 'product_cat', 'hide_empty' => false ) );
-                        foreach ( $terms as $t ) :
-                        ?>
-                            <option value="<?php echo esc_attr( $t->term_id ); ?>" <?php selected( in_array( $t->term_id, $categories ) ); ?>>
-                                <?php echo esc_html( $t->name ); ?>
-                            </option>
-                        <?php endforeach; ?>
-                    </select>
-                    <p class="description"><?php esc_html_e( 'Available in PRO version.', 'si-wooprint-receipts' ); ?></p>
+                    <p class="description"><?php esc_html_e( 'Filter by product categories is available in the PRO version.', 'si-wooprint-receipts' ); ?></p>
                 </td>
             </tr>
         </table>
