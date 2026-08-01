@@ -1,0 +1,437 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: si-wooprint-receipts\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-01T11:27:34+02:00\n"
+"PO-Revision-Date: 2026-08-01T11:27:34+02:00\n"
+"Last-Translator: Studio Immens <info@studioimmens.com>\n"
+"Language-Team: Studio Immens\n"
+"Language: it_IT\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: i18n-tool\n"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-admin.php
+msgid "%d order ready for printing."
+msgid_plural "%d orders ready for printing."
+msgstr[0] "%d ordine pronto per la stampa."
+msgstr[1] "%d ordini pronti per la stampa."
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-rule-engine.php
+msgid "Action"
+msgstr "Azione"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-printer.php
+msgid "Add New Printer"
+msgstr "Aggiungi nuova stampante"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-rule-engine.php
+msgid "Add New Rule"
+msgstr "Aggiungi nuova regola"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-printer.php
+msgid "Add Printer"
+msgstr "Aggiungi stampante"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-rule-engine.php
+msgid "Add Rule"
+msgstr "Aggiungi regola"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-printer.php
+msgid "Additional connection types (Network ESC/POS, USB) available in the PRO version."
+msgstr "Tipi di connessione aggiuntivi (Network ESC/POS, USB) disponibili nella versione PRO."
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-settings.php
+msgid "Additional text displayed at the bottom of the receipt"
+msgstr "Testo aggiuntivo visualizzato in fondo alla ricevuta"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-settings.php
+msgid "Additional text displayed at the top of the receipt"
+msgstr "Testo aggiuntivo visualizzato in cima alla ricevuta"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-settings.php
+msgid "Advanced Settings"
+msgstr "Impostazioni avanzate"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-rule-engine.php
+msgid "Apply to all customers"
+msgstr "Applica a tutti i clienti"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-printer.php
+msgid "Assigned Users"
+msgstr "Utenti assegnati"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-printer.php
+msgid "Auto Print"
+msgstr "Stampa automatica"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-printer.php
+msgid "Browser (opens print dialog)"
+msgstr "Browser (apre la finestra di stampa)"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-printer.php
+msgid "Browser will open print dialog automatically. Works only when the staff user is logged in."
+msgstr "Il browser aprirà automaticamente la finestra di stampa. Funziona solo quando l'utente del personale ha effettuato l'accesso."
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-printer.php
+msgid "Connection"
+msgstr "Connessione"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-printer.php
+msgid "Connection Type"
+msgstr "Tipo di connessione"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-printer.php
+msgid "Copies"
+msgstr "Copie"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/templates/receipt.php
+msgid "Customer"
+msgstr "Cliente"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-rule-engine.php
+msgid "Customer Roles"
+msgstr "Ruoli cliente"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-rule-engine.php
+msgid "Customer Users"
+msgstr "Utenti cliente"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-rule-engine.php
+msgid "Drag to reorder"
+msgstr "Trascina per riordinare"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-printer.php
+msgid "Edit Printer"
+msgstr "Modifica stampante"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-rule-engine.php
+msgid "Edit Rule"
+msgstr "Modifica regola"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-admin.php
+msgid "Error generating receipt."
+msgstr "Errore nella generazione della ricevuta."
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-rule-engine.php
+msgid "Filter by product categories is available in the PRO version."
+msgstr "Il filtro per categorie di prodotto è disponibile nella versione PRO."
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-rule-engine.php
+msgid "Filters (who & what)"
+msgstr "Filtri (chi e cosa)"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-settings.php
+msgid "Footer Text"
+msgstr "Testo piè di pagina"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-settings.php
+msgid "General Settings"
+msgstr "Impostazioni generali"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-settings.php
+msgid "Header Image"
+msgstr "Immagine intestazione"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-settings.php
+msgid "Header Text"
+msgstr "Testo intestazione"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-rule-engine.php
+msgid "Hold Ctrl/Cmd to select multiple statuses."
+msgstr "Tieni premuto Ctrl/Cmd per selezionare più stati."
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/templates/receipt.php
+msgid "ID"
+msgstr "ID"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/templates/receipt.php
+msgid "ITEM"
+msgstr "ARTICOLO"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-settings.php
+msgid "Line Total"
+msgstr "Totale riga"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-settings.php
+msgid "Maximum characters for product name. Set -1 for no limit."
+msgstr "Numero massimo di caratteri per il nome del prodotto. Imposta -1 per nessun limite."
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-rule-engine.php
+msgid "New Order"
+msgstr "Nuovo ordine"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-rule-engine.php
+msgid "New order is placed"
+msgstr "Viene effettuato un nuovo ordine"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-printer.php
+msgid "No printers found in trash."
+msgstr "Nessuna stampante trovata nel cestino."
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-printer.php
+msgid "No printers found."
+msgstr "Nessuna stampante trovata."
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-rule-engine.php
+msgid "No rules found in trash."
+msgstr "Nessuna regola trovata nel cestino."
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-rule-engine.php
+msgid "No rules found."
+msgstr "Nessuna regola trovata."
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-renderer.php
+msgid "No valid orders found."
+msgstr "Nessun ordine valido trovato."
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/templates/receipt.php
+msgid "Notes"
+msgstr "Note"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-rule-engine.php
+msgid "On status"
+msgstr "Su stato"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-rule-engine.php
+msgid "Only apply when order is placed by these users (customers)."
+msgstr "Applica solo quando l'ordine viene effettuato da questi utenti (clienti)."
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/templates/receipt.php
+msgid "Order"
+msgstr "Ordine"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-admin.php
+msgid "Order not found."
+msgstr "Ordine non trovato."
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-rule-engine.php
+msgid "Order status changes"
+msgstr "Cambiamento di stato dell'ordine"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-printer.php
+msgid "Paper"
+msgstr "Carta"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-printer.php
+msgid "Paper Width"
+msgstr "Larghezza carta"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/templates/receipt.php
+msgid "Payment"
+msgstr "Pagamento"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-admin.php
+msgid "Preview Receipt"
+msgstr "Anteprima ricevuta"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/templates/receipt.php
+msgid "Print"
+msgstr "Stampa"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-admin.php
+msgid "Print All Receipts"
+msgstr "Stampa tutte le ricevute"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-admin.php
+msgid "Print Receipt"
+msgstr "Stampa ricevuta"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-admin.php
+msgid "Print Receipts"
+msgstr "Stampa ricevute"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-rule-engine.php
+msgid "Print Rule"
+msgstr "Regola di stampa"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-rule-engine.php
+msgid "Print Rules"
+msgstr "Regole di stampa"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-printer.php
+msgid "Print automatically when job arrives (no confirmation dialog)"
+msgstr "Stampa automaticamente quando arriva il lavoro (nessuna finestra di conferma)"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-printer.php
+msgid "Printer"
+msgstr "Stampante"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-printer.php
+msgid "Printer Settings"
+msgstr "Impostazioni stampante"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-printer.php
+msgid "Printers"
+msgstr "Stampanti"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-admin.php
+msgid "Printing..."
+msgstr "Stampa in corso..."
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-rule-engine.php
+msgid "Priority"
+msgstr "Priorità"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-rule-engine.php
+msgid "Product Categories"
+msgstr "Categorie di prodotto"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-settings.php
+msgid "Product ID"
+msgstr "ID prodotto"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-settings.php
+msgid "Product Name"
+msgstr "Nome prodotto"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-settings.php
+msgid "Product Name Truncation"
+msgstr "Troncamento nome prodotto"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/templates/receipt.php
+msgid "QTY"
+msgstr "Q.TÀ"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-settings.php
+msgid "Quantity"
+msgstr "Quantità"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-settings.php
+msgid "Quick Links"
+msgstr "Collegamenti rapidi"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-renderer.php
+msgid "Receipt"
+msgstr "Ricevuta"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-settings.php
+msgid "Recommended: 400x100px (PNG or JPG)"
+msgstr "Consigliato: 400x100px (PNG o JPG)"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-settings.php
+msgid "Remove"
+msgstr "Rimuovi"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-settings.php
+msgid "SI Print Receipts"
+msgstr "SI Print Receipts"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/si-wooprint-receipts.php
+msgid "SI Print Receipts requires WooCommerce to be installed and active."
+msgstr "SI Print Receipts richiede che WooCommerce sia installato e attivo."
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-printer.php
+msgid "Search Printers"
+msgstr "Cerca stampanti"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-rule-engine.php
+msgid "Search Rules"
+msgstr "Cerca regole"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-settings.php
+msgid "Select Image"
+msgstr "Seleziona immagine"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-rule-engine.php
+msgid "Select Printer"
+msgstr "Seleziona stampante"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-printer.php
+msgid "Select users who will receive print jobs from this printer:"
+msgstr "Seleziona gli utenti che riceveranno i lavori di stampa da questa stampante:"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-settings.php
+msgid "Select your thermal printer paper width."
+msgstr "Seleziona la larghezza della carta della tua stampante termica."
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-rule-engine.php
+msgid "Send to printer"
+msgstr "Invia alla stampante"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-main.php
+msgid "Settings"
+msgstr "Impostazioni"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-settings.php
+msgid "Show Billing Info"
+msgstr "Mostra informazioni di fatturazione"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-settings.php
+msgid "Show Order Notes"
+msgstr "Mostra note dell'ordine"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-rule-engine.php
+msgid "Specific Users"
+msgstr "Utenti specifici"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-rule-engine.php
+msgid "Status Change"
+msgstr "Cambio di stato"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/templates/receipt.php
+msgid "Store Logo"
+msgstr "Logo del negozio"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/templates/receipt.php
+msgid "TOTAL"
+msgstr "TOTALE"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-settings.php
+msgid "Table Columns"
+msgstr "Colonne tabella"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/templates/receipt.php
+msgid "Total"
+msgstr "Totale"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-rule-engine.php
+msgid "Trigger"
+msgstr "Trigger"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-printer.php
+msgid "Users"
+msgstr "Utenti"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-settings.php
+msgid "View Orders"
+msgstr "Visualizza ordini"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-printer.php
+msgid "View Printer"
+msgstr "Visualizza stampante"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-rule-engine.php
+msgid "View Rule"
+msgstr "Visualizza regola"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-settings.php
+msgid "Visible"
+msgstr "Visibile"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-rule-engine.php
+msgid "When"
+msgstr "Quando"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-rule-engine.php
+msgid "When checked, rule applies to every order regardless of who placed it."
+msgstr "Se selezionato, la regola si applica a ogni ordine indipendentemente da chi lo ha effettuato."
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-rule-engine.php
+msgid "When this rule matches, a print job is sent to the selected printer."
+msgstr "Quando questa regola corrisponde, un lavoro di stampa viene inviato alla stampante selezionata."
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-admin.php
+msgid "WooPrint Receipt"
+msgstr "WooPrint Ricevuta"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-frontend.php
+msgid "You do not have permission to print this receipt."
+msgstr "Non hai il permesso di stampare questa ricevuta."
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/si-wooprint-receipts/includes/class-printer.php
+msgid "users"
+msgstr "utenti"
+

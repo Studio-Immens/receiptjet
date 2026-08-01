@@ -8,7 +8,7 @@
  * Plugin Name:       SI Print Receipts - POS Receipt & Thermal Printer for WooCommerce
  * Plugin URI:        https://studioimmens.com/si-wooprint-receipts
  * Description:       Generate professional, customizable POS receipts for WooCommerce orders. Perfect for retail stores, restaurants, and thermal printers.
- * Version:           1.0.1
+ * Version:           1.0.2
  * Author:            Studio Immens
  * Author URI:        https://studioimmens.com
  * Text Domain:       si-wooprint-receipts
@@ -24,7 +24,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SI_WOOPRINT_VERSION', '1.0.1' );
+define( 'SI_WOOPRINT_VERSION', '1.0.2' );
 define( 'SI_WOOPRINT_FILE', __FILE__ );
 define( 'SI_WOOPRINT_PATH', plugin_dir_path( __FILE__ ) );
 define( 'SI_WOOPRINT_URL', plugin_dir_url( __FILE__ ) );
@@ -45,6 +45,8 @@ spl_autoload_register( function ( $class ) {
 add_action( 'plugins_loaded', 'si_wooprint_init' );
 
 function si_wooprint_init() {
+    load_plugin_textdomain( 'si-wooprint-receipts', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+
     if ( !class_exists( 'WooCommerce' ) ) {
         add_action( 'admin_notices', 'si_wooprint_woocommerce_missing_notice' );
         return;
