@@ -1,0 +1,432 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: receiptjet\n"
+"POT-Creation-Date: 2026-08-05T12:55:35+02:00\n"
+"PO-Revision-Date: 2026-08-05T12:55:35+02:00\n"
+"Last-Translator: Studio Immens <info@studioimmens.com>\n"
+"Language-Team: Studio Immens\n"
+"Language: it_IT\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: i18n-tool\n"
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-admin.php
+msgid "%d order ready for printing."
+msgid_plural "%d orders ready for printing."
+msgstr[0] ""
+msgstr[1] ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-rule-engine.php
+msgid "Action"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-printer.php
+msgid "Add New Printer"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-rule-engine.php
+msgid "Add New Rule"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-printer.php
+msgid "Add Printer"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-rule-engine.php
+msgid "Add Rule"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-printer.php
+msgid "Additional connection types (Network ESC/POS, USB) available in the PRO version."
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-settings.php
+msgid "Additional text displayed at the bottom of the receipt"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-settings.php
+msgid "Additional text displayed at the top of the receipt"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-settings.php
+msgid "Advanced Settings"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-rule-engine.php
+msgid "Apply to all customers"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-printer.php
+msgid "Assigned Users"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-printer.php
+msgid "Auto Print"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-printer.php
+msgid "Browser (opens print dialog)"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-printer.php
+msgid "Browser will open print dialog automatically. Works only when the staff user is logged in."
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-printer.php
+msgid "Connection"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-printer.php
+msgid "Connection Type"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-printer.php
+msgid "Copies"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/templates/receipt.php
+msgid "Customer"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-rule-engine.php
+msgid "Customer Roles"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-rule-engine.php
+msgid "Customer Users"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-rule-engine.php
+msgid "Drag to reorder"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-printer.php
+msgid "Edit Printer"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-rule-engine.php
+msgid "Edit Rule"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-admin.php
+msgid "Error generating receipt."
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-rule-engine.php
+msgid "Filter by product categories is available in the PRO version."
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-rule-engine.php
+msgid "Filters (who & what)"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-settings.php
+msgid "Footer Text"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-settings.php
+msgid "General Settings"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-settings.php
+msgid "Header Image"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-settings.php
+msgid "Header Text"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-rule-engine.php
+msgid "Hold Ctrl/Cmd to select multiple statuses."
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/templates/receipt.php
+msgid "ID"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/templates/receipt.php
+msgid "ITEM"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-settings.php
+msgid "Line Total"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-settings.php
+msgid "Maximum characters for product name. Set -1 for no limit."
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-rule-engine.php
+msgid "New Order"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-rule-engine.php
+msgid "New order is placed"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-printer.php
+msgid "No printers found in trash."
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-printer.php
+msgid "No printers found."
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-rule-engine.php
+msgid "No rules found in trash."
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-rule-engine.php
+msgid "No rules found."
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-renderer.php
+msgid "No valid orders found."
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/templates/receipt.php
+msgid "Notes"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-rule-engine.php
+msgid "On status"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-rule-engine.php
+msgid "Only apply when order is placed by these users (customers)."
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/templates/receipt.php
+msgid "Order"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-admin.php
+msgid "Order not found."
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-rule-engine.php
+msgid "Order status changes"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-printer.php
+msgid "Paper"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-printer.php
+msgid "Paper Width"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/templates/receipt.php
+msgid "Payment"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-admin.php
+msgid "Preview Receipt"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/templates/receipt.php
+msgid "Print"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-admin.php
+msgid "Print All Receipts"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-admin.php
+msgid "Print Receipt"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-admin.php
+msgid "Print Receipts"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-rule-engine.php
+msgid "Print Rule"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-rule-engine.php
+msgid "Print Rules"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-printer.php
+msgid "Print automatically when job arrives (no confirmation dialog)"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-printer.php
+msgid "Printer"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-printer.php
+msgid "Printer Settings"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-printer.php
+msgid "Printers"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-admin.php
+msgid "Printing..."
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-rule-engine.php
+msgid "Priority"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-rule-engine.php
+msgid "Product Categories"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-settings.php
+msgid "Product ID"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-settings.php
+msgid "Product Name"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-settings.php
+msgid "Product Name Truncation"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/templates/receipt.php
+msgid "QTY"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-settings.php
+msgid "Quantity"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-settings.php
+msgid "Quick Links"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-renderer.php
+msgid "Receipt"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-settings.php
+msgid "Recommended: 400x100px (PNG or JPG)"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-settings.php
+msgid "Remove"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-settings.php
+msgid "SI Print Receipts"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/receiptjet.php
+msgid "SI Print Receipts requires WooCommerce to be installed and active."
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-printer.php
+msgid "Search Printers"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-rule-engine.php
+msgid "Search Rules"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-settings.php
+msgid "Select Image"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-rule-engine.php
+msgid "Select Printer"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-printer.php
+msgid "Select users who will receive print jobs from this printer:"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-settings.php
+msgid "Select your thermal printer paper width."
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-rule-engine.php
+msgid "Send to printer"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-main.php
+msgid "Settings"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-settings.php
+msgid "Show Billing Info"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-settings.php
+msgid "Show Order Notes"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-rule-engine.php
+msgid "Specific Users"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-rule-engine.php
+msgid "Status Change"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/templates/receipt.php
+msgid "Store Logo"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/templates/receipt.php
+msgid "TOTAL"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-settings.php
+msgid "Table Columns"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/templates/receipt.php
+msgid "Total"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-rule-engine.php
+msgid "Trigger"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-printer.php
+msgid "Users"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-settings.php
+msgid "View Orders"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-printer.php
+msgid "View Printer"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-rule-engine.php
+msgid "View Rule"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-settings.php
+msgid "Visible"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-rule-engine.php
+msgid "When"
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-rule-engine.php
+msgid "When checked, rule applies to every order regardless of who placed it."
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-rule-engine.php
+msgid "When this rule matches, a print job is sent to the selected printer."
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-frontend.php
+msgid "You do not have permission to print this receipt."
+msgstr ""
+
+#: C:/Users/mauro/Local Sites/local/app/public/wp-content/plugins/receiptjet/includes/class-printer.php
+msgid "users"
+msgstr ""
+

@@ -5,7 +5,7 @@ on:
     branches:
       - main
     paths:
-      - 'si-wooprint-receipts.php'
+      - 'receiptjet.php'
 
 permissions:
   contents: write
@@ -22,7 +22,7 @@ jobs:
       - name: Get Version
         id: get_version
         run: |
-          VERSION=$(grep -i "Version:" si-wooprint-receipts.php | sed -E 's/.*Version:[[:space:]]*([0-9\.]+).*/\1/i' | head -n 1)
+          VERSION=$(grep -i "Version:" receiptjet.php | sed -E 's/.*Version:[[:space:]]*([0-9\.]+).*/\1/i' | head -n 1)
           echo "VERSION=$VERSION" >> $GITHUB_OUTPUT
           echo "Detected version: $VERSION"
 
@@ -41,8 +41,8 @@ jobs:
       - name: Create ZIP for WordPress
         if: steps.check_tag.outputs.exists == 'false'
         run: |
-          git archive --format=zip --prefix=si-wooprint-receipts/ -o si-wooprint-receipts.zip HEAD
-          echo "ZIP created: si-wooprint-receipts.zip"
+          git archive --format=zip --prefix=receiptjet/ -o receiptjet.zip HEAD
+          echo "ZIP created: receiptjet.zip"
 
       - name: Create Release
         if: steps.check_tag.outputs.exists == 'false'
@@ -50,7 +50,7 @@ jobs:
         with:
           tag_name: v${{ steps.get_version.outputs.VERSION }}
           name: Version ${{ steps.get_version.outputs.VERSION }}
-          files: si-wooprint-receipts.zip
+          files: receiptjet.zip
           generate_release_notes: true
           draft: false
           prerelease: false

@@ -1,7 +1,7 @@
-# SI Print Receipts — POS Receipt & Thermal Printer for WooCommerce
+# ReceiptJet — POS Receipt & Thermal Printer for WooCommerce
 
-[![WordPress.org](https://img.shields.io/badge/WordPress.org-si--wooprint--receipts-blue)](https://wordpress.org/plugins/si-wooprint-receipts)
-[![Landing Page](https://img.shields.io/badge/Landing_Page-studioimmens.com-blue)](https://studioimmens.com/si-wooprint-receipts)
+[![WordPress.org](https://img.shields.io/badge/WordPress.org-si--receiptjet--receipts-blue)](https://wordpress.org/plugins/receiptjet)
+[![Landing Page](https://img.shields.io/badge/Landing_Page-studioimmens.com-blue)](https://studioimmens.com/receiptjet)
 [![Version](https://img.shields.io/badge/version-1.0.0-blue)]()
 [![WordPress](https://img.shields.io/badge/WordPress-5.8%2B-brightgreen)]()
 [![PHP](https://img.shields.io/badge/PHP-7.4%2B-purple)]()
@@ -13,16 +13,16 @@
 
 ## 🔗 Links
 
-- 🌐 **Landing Page:** [studioimmens.com/si-wooprint-receipts](https://studioimmens.com/si-wooprint-receipts)
-- 📦 **WordPress.org:** [wordpress.org/plugins/si-wooprint-receipts](https://wordpress.org/plugins/si-wooprint-receipts)
-- ⭐ **PRO Version:** [studioimmens.com/si-wooprint-receipts-pro](https://studioimmens.com/si-wooprint-receipts-pro)
+- 🌐 **Landing Page:** [studioimmens.com/receiptjet](https://studioimmens.com/receiptjet)
+- 📦 **WordPress.org:** [wordpress.org/plugins/receiptjet](https://wordpress.org/plugins/receiptjet)
+- ⭐ **PRO Version:** [studioimmens.com/receiptjet-pro](https://studioimmens.com/receiptjet-pro)
 - 💬 **Support:** [info@studioimmens.com](mailto:info@studioimmens.com)
 
 ---
 
 ## Overview
 
-SI Print Receipts adds thermal receipt printing capability to WooCommerce. Print receipts directly from the browser for any order — ideal for retail shops, restaurants, and any business that needs physical receipts at the point of sale.
+ReceiptJet adds thermal receipt printing capability to WooCommerce. Print receipts directly from the browser for any order — ideal for retail shops, restaurants, and any business that needs physical receipts at the point of sale.
 
 ---
 
@@ -52,7 +52,7 @@ SI Print Receipts adds thermal receipt printing capability to WooCommerce. Print
 
 ## PRO Version
 
-Upgrade to [WooPrint Receipts PRO](https://studioimmens.com/si-wooprint-receipts-pro) for:
+Upgrade to [ReceiptJet Pro](https://studioimmens.com/receiptjet-pro) for:
 
 - **ESC/POS Network Printing** — direct thermal printer support over TCP/IP
 - **USB Print Node** — USB and serial printer support
@@ -67,15 +67,15 @@ Upgrade to [WooPrint Receipts PRO](https://studioimmens.com/si-wooprint-receipts
 
 ### Via WordPress.org
 1. Go to **Plugins → Add New** in your WordPress admin
-2. Search for "SI Print Receipts"
+2. Search for "ReceiptJet"
 3. Click **Install Now** and then **Activate**
 
 ### Manual Installation
 ```bash
-git clone https://github.com/Studio-Immens/si-wooprint-receipts.git
+git clone https://github.com/Studio-Immens/receiptjet.git
 ```
 
-1. Upload the `si-wooprint-receipts` folder to `/wp-content/plugins/`
+1. Upload the `receiptjet` folder to `/wp-content/plugins/`
 2. Activate the plugin
 3. Go to **WooCommerce → Settings → Print Receipts** to configure
 
@@ -109,8 +109,8 @@ git clone https://github.com/Studio-Immens/si-wooprint-receipts.git
 ## Architecture
 
 ```
-si-wooprint-receipts/
-├── si-wooprint-receipts.php        # Bootstrap
+receiptjet/
+├── receiptjet.php        # Bootstrap
 ├── includes/                        # Core logic
 ├── templates/                       # Receipt HTML templates
 ├── assets/                          # CSS/JS

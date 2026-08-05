@@ -13,13 +13,13 @@
 defined( 'ABSPATH' ) || exit;
 ?>
 <div id="WOP_Receipt">
-    <button class="no-print wooprint-print-action" onclick="window.print()">
-        <?php esc_html_e( 'Print', 'si-wooprint-receipts' ); ?>
+    <button class="no-print receiptjet-print-action" onclick="window.print()">
+        <?php esc_html_e( 'Print', 'receiptjet' ); ?>
     </button>
 
     <?php if ( !empty( $data['header_image'] ) ) : ?>
         <div class="header">
-            <img src="<?php echo esc_url( $data['header_image'] ); ?>" alt="<?php esc_attr_e( 'Store Logo', 'si-wooprint-receipts' ); ?>">
+            <img src="<?php echo esc_url( $data['header_image'] ); ?>" alt="<?php esc_attr_e( 'Store Logo', 'receiptjet' ); ?>">
         </div>
     <?php endif; ?>
 
@@ -30,7 +30,7 @@ defined( 'ABSPATH' ) || exit;
     <?php endif; ?>
 
     <div class="full">
-        <p><?php esc_html_e( 'Order', 'si-wooprint-receipts' ); ?> #<?php echo esc_html( $data['order_id'] ); ?></p>
+        <p><?php esc_html_e( 'Order', 'receiptjet' ); ?> #<?php echo esc_html( $data['order_id'] ); ?></p>
     </div>
 
     <div class="full date-row">
@@ -39,7 +39,7 @@ defined( 'ABSPATH' ) || exit;
 
     <?php if ( !empty( $data['billing'] ) ) : ?>
         <div class="full billing-row">
-            <p><strong><?php esc_html_e( 'Customer', 'si-wooprint-receipts' ); ?>:</strong> <?php echo esc_html( $data['billing']['name'] ); ?></p>
+            <p><strong><?php esc_html_e( 'Customer', 'receiptjet' ); ?>:</strong> <?php echo esc_html( $data['billing']['name'] ); ?></p>
         </div>
     <?php endif; ?>
 
@@ -47,40 +47,40 @@ defined( 'ABSPATH' ) || exit;
         <thead>
             <tr>
                 <?php if ( 'yes' === ( $settings['show_column_id'] ?? 'yes' ) ) : ?>
-                    <th class="col-id"><?php esc_html_e( 'ID', 'si-wooprint-receipts' ); ?></th>
+                    <th class="col-id"><?php esc_html_e( 'ID', 'receiptjet' ); ?></th>
                 <?php endif; ?>
                 <?php if ( 'yes' === ( $settings['show_column_qty'] ?? 'yes' ) ) : ?>
-                    <th class="col-qty"><?php esc_html_e( 'QTY', 'si-wooprint-receipts' ); ?></th>
+                    <th class="col-qty"><?php esc_html_e( 'QTY', 'receiptjet' ); ?></th>
                 <?php endif; ?>
                 <?php if ( 'yes' === ( $settings['show_column_name'] ?? 'yes' ) ) : ?>
-                    <th class="col-name"><?php esc_html_e( 'ITEM', 'si-wooprint-receipts' ); ?></th>
+                    <th class="col-name"><?php esc_html_e( 'ITEM', 'receiptjet' ); ?></th>
                 <?php endif; ?>
                 <?php if ( 'yes' === ( $settings['show_column_total'] ?? 'yes' ) ) : ?>
-                    <th class="col-total"><?php esc_html_e( 'TOTAL', 'si-wooprint-receipts' ); ?></th>
+                    <th class="col-total"><?php esc_html_e( 'TOTAL', 'receiptjet' ); ?></th>
                 <?php endif; ?>
             </tr>
         </thead>
         <tbody>
-            <?php foreach ( $data['items'] as $wooprint_item ) : ?>
+            <?php foreach ( $data['items'] as $receiptjet_item ) : ?>
                 <?php
-                $wooprint_truncate = intval( $settings['name_truncate'] ?? 30 );
-                $wooprint_name = $wooprint_item['name'];
-                if ( $wooprint_truncate > 0 && mb_strlen( $wooprint_name ) > $wooprint_truncate ) {
-                    $wooprint_name = mb_substr( $wooprint_name, 0, $wooprint_truncate ) . '..';
+                $receiptjet_truncate = intval( $settings['name_truncate'] ?? 30 );
+                $receiptjet_name = $receiptjet_item['name'];
+                if ( $receiptjet_truncate > 0 && mb_strlen( $receiptjet_name ) > $receiptjet_truncate ) {
+                    $receiptjet_name = mb_substr( $receiptjet_name, 0, $receiptjet_truncate ) . '..';
                 }
                 ?>
                 <tr>
                     <?php if ( 'yes' === ( $settings['show_column_id'] ?? 'yes' ) ) : ?>
-                        <td class="col-id"><?php echo esc_html( $wooprint_item['id'] ); ?></td>
+                        <td class="col-id"><?php echo esc_html( $receiptjet_item['id'] ); ?></td>
                     <?php endif; ?>
                     <?php if ( 'yes' === ( $settings['show_column_qty'] ?? 'yes' ) ) : ?>
-                        <td class="col-qty"><?php echo esc_html( $wooprint_item['qty'] ); ?></td>
+                        <td class="col-qty"><?php echo esc_html( $receiptjet_item['qty'] ); ?></td>
                     <?php endif; ?>
                     <?php if ( 'yes' === ( $settings['show_column_name'] ?? 'yes' ) ) : ?>
-                        <td class="col-name"><?php echo esc_html( $wooprint_name ); ?></td>
+                        <td class="col-name"><?php echo esc_html( $receiptjet_name ); ?></td>
                     <?php endif; ?>
                     <?php if ( 'yes' === ( $settings['show_column_total'] ?? 'yes' ) ) : ?>
-                        <td class="col-total"><?php echo wp_kses_post( $wooprint_item['total'] ); ?></td>
+                        <td class="col-total"><?php echo wp_kses_post( $receiptjet_item['total'] ); ?></td>
                     <?php endif; ?>
                 </tr>
             <?php endforeach; ?>
@@ -88,20 +88,20 @@ defined( 'ABSPATH' ) || exit;
     </table>
 
     <div class="full total-row">
-        <p><strong><?php esc_html_e( 'Total', 'si-wooprint-receipts' ); ?>:</strong> <?php echo wp_kses_post( $data['order_total'] ); ?></p>
+        <p><strong><?php esc_html_e( 'Total', 'receiptjet' ); ?>:</strong> <?php echo wp_kses_post( $data['order_total'] ); ?></p>
     </div>
 
     <?php if ( !empty( $data['payment_method'] ) ) : ?>
         <div class="full payment-row">
-            <p><?php esc_html_e( 'Payment', 'si-wooprint-receipts' ); ?>: <?php echo esc_html( $data['payment_method'] ); ?></p>
+            <p><?php esc_html_e( 'Payment', 'receiptjet' ); ?>: <?php echo esc_html( $data['payment_method'] ); ?></p>
         </div>
     <?php endif; ?>
 
     <?php if ( !empty( $data['order_notes'] ) ) : ?>
         <div class="full notes-row">
-            <p><strong><?php esc_html_e( 'Notes', 'si-wooprint-receipts' ); ?>:</strong></p>
-            <?php foreach ( $data['order_notes'] as $wooprint_note ) : ?>
-                <p><?php echo esc_html( $wooprint_note ); ?></p>
+            <p><strong><?php esc_html_e( 'Notes', 'receiptjet' ); ?>:</strong></p>
+            <?php foreach ( $data['order_notes'] as $receiptjet_note ) : ?>
+                <p><?php echo esc_html( $receiptjet_note ); ?></p>
             <?php endforeach; ?>
         </div>
     <?php endif; ?>

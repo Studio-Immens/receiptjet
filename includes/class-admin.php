@@ -1,7 +1,7 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 
-class WooPrint_Admin {
+class ReceiptJet_Admin {
 
     private static $instance = null;
 
@@ -28,7 +28,7 @@ class WooPrint_Admin {
 
         add_action( 'admin_notices', array( $this, 'bulk_print_notice' ) );
 
-        add_action( 'wp_ajax_wooprint_get_bulk_receipts', array( $this, 'ajax_get_bulk_receipts' ) );
+        add_action( 'wp_ajax_receiptjet_get_bulk_receipts', array( $this, 'ajax_get_bulk_receipts' ) );
     }
 
     public function enqueue_assets( $hook ) {
@@ -37,23 +37,23 @@ class WooPrint_Admin {
             ( 'shop_order' === $screen->post_type && in_array( $screen->base, array( 'edit', 'post' ), true ) )
             || 'woocommerce_page_wc-orders' === $screen->id
         );
-        $is_settings_page = $screen && 'woocommerce_page_wooprint-settings' === $screen->base;
-        $is_printer_page = $screen && 'wooprint_printer' === $screen->post_type;
-        $is_rule_page = $screen && 'wooprint_rule' === $screen->post_type;
+        $is_settings_page = $screen && 'woocommerce_page_receiptjet-settings' === $screen->base;
+        $is_printer_page = $screen && 'receiptjet_printer' === $screen->post_type;
+        $is_rule_page = $screen && 'receiptjet_rule' === $screen->post_type;
 
         if ( $is_order_page ) {
-            wp_enqueue_style( 'wooprint-admin', SI_WOOPRINT_URL . 'assets/css/admin.css', array(), SI_WOOPRINT_VERSION );
+            wp_enqueue_style( 'receiptjet-admin', RECEIPTJET_URL . 'assets/css/admin.css', array(), RECEIPTJET_VERSION );
         }
 
         if ( $is_order_page || $is_settings_page || $is_printer_page || $is_rule_page ) {
             wp_enqueue_media();
-            wp_enqueue_script( 'wooprint-admin', SI_WOOPRINT_URL . 'assets/js/admin.js', array( 'jquery' ), SI_WOOPRINT_VERSION, true );
-            wp_localize_script( 'wooprint-admin', 'wooprintAdmin', array(
+            wp_enqueue_script( 'receiptjet-admin', RECEIPTJET_URL . 'assets/js/admin.js', array( 'jquery' ), RECEIPTJET_VERSION, true );
+            wp_localize_script( 'receiptjet-admin', 'receiptjetAdmin', array(
                 'ajaxUrl' => admin_url( 'admin-ajax.php' ),
-                'nonce'   => wp_create_nonce( 'wooprint_print' ),
+                'nonce'   => wp_create_nonce( 'receiptjet_print' ),
                 'label'   => array(
-                    'printing' => __( 'Printing...', 'si-wooprint-receipts' ),
-                    'error'    => __( 'Error generating receipt.', 'si-wooprint-receipts' ),
+                    'printing' => __( 'Printing...', 'receiptjet' ),
+                    'error'    => __( 'Error generating receipt.', 'receiptjet' ),
                 ),
             ) );
         }
@@ -73,10 +73,10 @@ class WooPrint_Admin {
         }
 
         $user_id = get_current_user_id();
-        $printers = WooPrint_Printer::get_all_printers();
+        $printers = ReceiptJet_Printer::get_all_printers();
         $assigned = false;
         foreach ( $printers as $printer ) {
-            $users = WooPrint_Printer::get_users_for_printer( $printer->ID );
+            $users = ReceiptJet_Printer::get_users_for_printer( $printer->ID );
             if ( in_array( $user_id, $users ) ) {
                 $assigned = true;
                 break;
@@ -87,19 +87,19 @@ class WooPrint_Admin {
             return;
         }
 
-        wp_enqueue_script( 'wooprint-stream', SI_WOOPRINT_URL . 'assets/js/print-stream.js', array( 'jquery' ), SI_WOOPRINT_VERSION, true );
-        wp_localize_script( 'wooprint-stream', 'wooprintStream', array(
+        wp_enqueue_script( 'receiptjet-stream', RECEIPTJET_URL . 'assets/js/print-stream.js', array( 'jquery' ), RECEIPTJET_VERSION, true );
+        wp_localize_script( 'receiptjet-stream', 'receiptjetStream', array(
             'ajaxUrl'  => admin_url( 'admin-ajax.php' ),
-            'nonce'    => wp_create_nonce( 'wooprint_print' ),
-            'interval' => apply_filters( 'wooprint_poll_interval', 5000 ),
+            'nonce'    => wp_create_nonce( 'receiptjet_print' ),
+            'interval' => apply_filters( 'receiptjet_poll_interval', 5000 ),
             'enabled'  => '1',
         ) );
     }
 
     public function add_meta_box() {
         add_meta_box(
-            'wooprint_receipt',
-            __( 'WooPrint Receipt', 'si-wooprint-receipts' ),
+            'receiptjet_receipt',
+            __( 'Print Receipt', 'receiptjet' ),
             array( $this, 'render_meta_box' ),
             'shop_order',
             'side',
@@ -111,19 +111,19 @@ class WooPrint_Admin {
         $order_id = $post_or_order instanceof WC_Order ? $post_or_order->get_id() : $post_or_order->ID;
         $order = wc_get_order( $order_id );
         if ( !$order ) {
-            echo '<p>' . esc_html__( 'Order not found.', 'si-wooprint-receipts' ) . '</p>';
+            echo '<p>' . esc_html__( 'Order not found.', 'receiptjet' ) . '</p>';
             return;
         }
         ?>
         <p>
-            <button type="button" class="button button-primary wooprint-print-btn" data-order-id="<?php echo esc_attr( $order_id ); ?>" style="width:100%;text-align:center;">
+            <button type="button" class="button button-primary receiptjet-print-btn" data-order-id="<?php echo esc_attr( $order_id ); ?>" style="width:100%;text-align:center;">
                 <span class="dashicons dashicons-printer" style="margin-top:3px;"></span>
-                <?php esc_html_e( 'Print Receipt', 'si-wooprint-receipts' ); ?>
+                <?php esc_html_e( 'Print Receipt', 'receiptjet' ); ?>
             </button>
         </p>
         <p>
-            <button type="button" class="button wooprint-preview-btn" data-order-id="<?php echo esc_attr( $order_id ); ?>" style="width:100%;text-align:center;">
-                <?php esc_html_e( 'Preview Receipt', 'si-wooprint-receipts' ); ?>
+            <button type="button" class="button receiptjet-preview-btn" data-order-id="<?php echo esc_attr( $order_id ); ?>" style="width:100%;text-align:center;">
+                <?php esc_html_e( 'Preview Receipt', 'receiptjet' ); ?>
             </button>
         </p>
         <?php
@@ -134,37 +134,37 @@ class WooPrint_Admin {
         foreach ( $columns as $key => $label ) {
             $reordered[ $key ] = $label;
             if ( 'order_status' === $key ) {
-                $reordered['wooprint_actions'] = '<span class="dashicons dashicons-printer" title="' . esc_attr__( 'Print Receipt', 'si-wooprint-receipts' ) . '"></span>';
+                $reordered['receiptjet_actions'] = '<span class="dashicons dashicons-printer" title="' . esc_attr__( 'Print Receipt', 'receiptjet' ) . '"></span>';
             }
         }
         return $reordered;
     }
 
     public function render_order_list_column( $column, $post_or_order ) {
-        if ( 'wooprint_actions' !== $column ) {
+        if ( 'receiptjet_actions' !== $column ) {
             return;
         }
         $order_id = $post_or_order instanceof WC_Order ? $post_or_order->get_id() : intval( $post_or_order );
         ?>
-        <button type="button" class="button wooprint-print-btn-small" data-order-id="<?php echo esc_attr( $order_id ); ?>" title="<?php esc_attr_e( 'Print Receipt', 'si-wooprint-receipts' ); ?>">
+        <button type="button" class="button receiptjet-print-btn-small" data-order-id="<?php echo esc_attr( $order_id ); ?>" title="<?php esc_attr_e( 'Print Receipt', 'receiptjet' ); ?>">
             <span class="dashicons dashicons-printer"></span>
         </button>
         <?php
     }
 
     public function add_bulk_action( $actions ) {
-        $actions['wooprint_bulk_print'] = __( 'Print Receipts', 'si-wooprint-receipts' );
+        $actions['receiptjet_bulk_print'] = __( 'Print Receipts', 'receiptjet' );
         return $actions;
     }
 
     public function handle_bulk_action( $redirect_to, $doaction, $post_ids ) {
-        if ( 'wooprint_bulk_print' !== $doaction ) {
+        if ( 'receiptjet_bulk_print' !== $doaction ) {
             return $redirect_to;
         }
 
         $ids = implode( ',', array_map( 'absint', $post_ids ) );
         $redirect_to = add_query_arg( array(
-            'wooprint_bulk' => $ids,
+            'receiptjet_bulk' => $ids,
         ), $redirect_to );
 
         return $redirect_to;
@@ -175,7 +175,7 @@ class WooPrint_Admin {
         if ( !$screen || !in_array( $screen->id, array( 'edit-shop_order', 'woocommerce_page_wc-orders' ), true ) ) {
             return;
         }
-        $bulk = isset( $_GET['wooprint_bulk'] ) ? sanitize_text_field( wp_unslash( $_GET['wooprint_bulk'] ) ) : '';
+        $bulk = isset( $_GET['receiptjet_bulk'] ) ? sanitize_text_field( wp_unslash( $_GET['receiptjet_bulk'] ) ) : '';
         if ( empty( $bulk ) ) {
             return;
         }
@@ -188,12 +188,12 @@ class WooPrint_Admin {
         ?>
         <div class="notice notice-info is-dismissible">
             <p>
-                <strong><?php echo esc_html( sprintf( /* translators: %d: number of orders ready for printing */ _n( '%d order ready for printing.', '%d orders ready for printing.', $count, 'si-wooprint-receipts' ), $count ) ); ?></strong>
+                <strong><?php echo esc_html( sprintf( /* translators: %d: number of orders ready for printing */ _n( '%d order ready for printing.', '%d orders ready for printing.', $count, 'receiptjet' ), $count ) ); ?></strong>
             </p>
             <p>
-                <button type="button" class="button button-primary" id="wooprint-bulk-print-btn" data-order-ids="<?php echo esc_attr( implode( ',', $ids ) ); ?>">
+                <button type="button" class="button button-primary" id="receiptjet-bulk-print-btn" data-order-ids="<?php echo esc_attr( implode( ',', $ids ) ); ?>">
                     <span class="dashicons dashicons-printer" style="margin-top:3px;"></span>
-                    <?php esc_html_e( 'Print All Receipts', 'si-wooprint-receipts' ); ?>
+                    <?php esc_html_e( 'Print All Receipts', 'receiptjet' ); ?>
                 </button>
             </p>
         </div>
@@ -201,6 +201,6 @@ class WooPrint_Admin {
     }
 
     public function ajax_get_bulk_receipts() {
-        WooPrint_Renderer::instance()->ajax_get_bulk_receipts();
+        ReceiptJet_Renderer::instance()->ajax_get_bulk_receipts();
     }
 }

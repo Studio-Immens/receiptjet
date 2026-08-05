@@ -1,7 +1,7 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 
-class WooPrint_Queue {
+class ReceiptJet_Queue {
 
     private static $instance = null;
     private $table_name;
@@ -18,16 +18,16 @@ class WooPrint_Queue {
 
     private function __construct() {
         global $wpdb;
-        $this->table_name = $wpdb->prefix . 'wooprint_queue';
+        $this->table_name = $wpdb->prefix . 'receiptjet_queue';
 
         add_action( 'admin_init', array( $this, 'maybe_create_table' ) );
 
-        add_action( 'wp_ajax_wooprint_poll', array( $this, 'ajax_poll' ) );
-        add_action( 'wp_ajax_wooprint_mark_printed', array( $this, 'ajax_mark_printed' ) );
+        add_action( 'wp_ajax_receiptjet_poll', array( $this, 'ajax_poll' ) );
+        add_action( 'wp_ajax_receiptjet_mark_printed', array( $this, 'ajax_mark_printed' ) );
     }
 
     public function maybe_create_table() {
-        $version = get_option( 'wooprint_queue_db_version', '' );
+        $version = get_option( 'receiptjet_queue_db_version', '' );
         if ( $version === self::DB_VERSION ) {
             return;
         }
@@ -57,14 +57,14 @@ class WooPrint_Queue {
         require_once ABSPATH . 'wp-admin/includes/upgrade.php';
         dbDelta( $sql );
 
-        update_option( 'wooprint_queue_db_version', self::DB_VERSION );
+        update_option( 'receiptjet_queue_db_version', self::DB_VERSION );
     }
 
     public function add_job( $order_id, $rule_id, $printer_id ) {
         global $wpdb;
 
-        $printer_users = WooPrint_Printer::get_users_for_printer( $printer_id );
-        $connection    = get_post_meta( $printer_id, '_wooprint_connection', true );
+        $printer_users = ReceiptJet_Printer::get_users_for_printer( $printer_id );
+        $connection    = get_post_meta( $printer_id, '_receiptjet_connection', true );
         $is_node_print = in_array( $connection, array( 'network', 'usb' ), true );
 
         if ( empty( $printer_users ) && ! $is_node_print ) {
@@ -80,6 +80,9 @@ class WooPrint_Queue {
                 'status'     => 'pending',
                 'created_at' => current_time( 'mysql' ),
             ) );
+
+            $job_id = (int) $wpdb->insert_id;
+            do_action( 'receiptjet_queue_job_added', $job_id, intval( $order_id ), intval( $printer_id ) );
         }
 
         foreach ( $printer_users as $user_id ) {
@@ -123,7 +126,7 @@ class WooPrint_Queue {
         return $wpdb->get_row( $wpdb->prepare(
             "SELECT q.* FROM {$this->table_name} q
              INNER JOIN {$wpdb->postmeta} pm ON q.printer_id = pm.post_id
-             WHERE pm.meta_key = '_wooprint_node_id'
+             WHERE pm.meta_key = '_receiptjet_node_id'
                AND pm.meta_value = %s
                AND q.status = 'pending'
                AND (q.locked_at IS NULL OR q.locked_at < %s)
@@ -158,8 +161,28 @@ class WooPrint_Queue {
         );
     }
 
+    public function log_error( $job_id, $message ) {
+        global $wpdb;
+
+        if ( $job_id ) {
+            $wpdb->update( $this->table_name, array( 'status' => 'failed' ), array( 'id' => $job_id ) );
+        }
+
+        $log = get_option( 'receiptjet_error_log', array() );
+        if ( ! is_array( $log ) ) {
+            $log = array();
+        }
+        $log[] = array(
+            'time'    => current_time( 'mysql' ),
+            'job_id'  => intval( $job_id ),
+            'message' => sanitize_text_field( $message ),
+        );
+        $log = array_slice( $log, -100 );
+        update_option( 'receiptjet_error_log', $log );
+    }
+
     public function ajax_poll() {
-        check_ajax_referer( 'wooprint_print', 'nonce' );
+        check_ajax_referer( 'receiptjet_print', 'nonce' );
 
         if ( !current_user_can( 'edit_shop_orders' ) ) {
             wp_send_json_error( array( 'message' => 'Unauthorized' ) );
@@ -179,7 +202,7 @@ class WooPrint_Queue {
             wp_send_json_success( array( 'html' => '' ) );
         }
 
-        $html = WooPrint_Renderer::instance()->get_print_view( $job->order_id );
+        $html = ReceiptJet_Renderer::instance()->get_print_view( $job->order_id );
         if ( empty( $html ) ) {
             $this->mark_printed( $job->id );
             wp_send_json_success( array( 'html' => '' ) );
@@ -193,7 +216,7 @@ class WooPrint_Queue {
     }
 
     public function ajax_mark_printed() {
-        check_ajax_referer( 'wooprint_print', 'nonce' );
+        check_ajax_referer( 'receiptjet_print', 'nonce' );
 
         if ( !current_user_can( 'edit_shop_orders' ) ) {
             wp_die( -1 );

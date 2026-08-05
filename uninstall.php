@@ -3,13 +3,14 @@ defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
 global $wpdb;
 
-delete_option( 'wooprint_settings' );
-delete_option( 'wooprint_db_version' );
+delete_option( 'receiptjet_settings' );
+delete_option( 'receiptjet_queue_db_version' );
+delete_option( 'receiptjet_error_log' );
 
-$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}wooprint_queue" );
+$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}receiptjet_queue" );
 
 $posts = get_posts( array(
-	'post_type'      => array( 'wooprint_printer', 'wooprint_rule' ),
+	'post_type'      => array( 'receiptjet_printer', 'receiptjet_rule' ),
 	'posts_per_page' => -1,
 	'post_status'    => 'any',
 ) );

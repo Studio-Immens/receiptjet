@@ -1,10 +1,10 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 
-class WooPrint_Rule_Engine {
+class ReceiptJet_Rule_Engine {
 
     private static $instance = null;
-    const POST_TYPE = 'wooprint_rule';
+    const POST_TYPE = 'receiptjet_rule';
 
     public static function instance() {
         if ( is_null( self::$instance ) ) {
@@ -23,22 +23,22 @@ class WooPrint_Rule_Engine {
         add_action( 'woocommerce_new_order', array( $this, 'on_new_order' ), 20, 1 );
         add_action( 'woocommerce_order_status_changed', array( $this, 'on_status_change' ), 20, 3 );
 
-        add_action( 'wp_ajax_wooprint_save_rule_order', array( $this, 'ajax_save_order' ) );
+        add_action( 'wp_ajax_receiptjet_save_rule_order', array( $this, 'ajax_save_order' ) );
     }
 
     public function register_post_type() {
         register_post_type( self::POST_TYPE, array(
             'labels'          => array(
-                'name'               => __( 'Print Rules', 'si-wooprint-receipts' ),
-                'singular_name'      => __( 'Print Rule', 'si-wooprint-receipts' ),
-                'add_new'            => __( 'Add Rule', 'si-wooprint-receipts' ),
-                'add_new_item'       => __( 'Add New Rule', 'si-wooprint-receipts' ),
-                'edit_item'          => __( 'Edit Rule', 'si-wooprint-receipts' ),
-                'view_item'          => __( 'View Rule', 'si-wooprint-receipts' ),
-                'search_items'       => __( 'Search Rules', 'si-wooprint-receipts' ),
-                'not_found'          => __( 'No rules found.', 'si-wooprint-receipts' ),
-                'not_found_in_trash' => __( 'No rules found in trash.', 'si-wooprint-receipts' ),
-                'menu_name'          => __( 'Print Rules', 'si-wooprint-receipts' ),
+                'name'               => __( 'Print Rules', 'receiptjet' ),
+                'singular_name'      => __( 'Print Rule', 'receiptjet' ),
+                'add_new'            => __( 'Add Rule', 'receiptjet' ),
+                'add_new_item'       => __( 'Add New Rule', 'receiptjet' ),
+                'edit_item'          => __( 'Edit Rule', 'receiptjet' ),
+                'view_item'          => __( 'View Rule', 'receiptjet' ),
+                'search_items'       => __( 'Search Rules', 'receiptjet' ),
+                'not_found'          => __( 'No rules found.', 'receiptjet' ),
+                'not_found_in_trash' => __( 'No rules found in trash.', 'receiptjet' ),
+                'menu_name'          => __( 'Print Rules', 'receiptjet' ),
             ),
             'public'          => false,
             'show_ui'         => true,
@@ -53,24 +53,24 @@ class WooPrint_Rule_Engine {
 
     public function add_meta_boxes() {
         add_meta_box(
-            'wooprint_rule_trigger',
-            __( 'Trigger', 'si-wooprint-receipts' ),
+            'receiptjet_rule_trigger',
+            __( 'Trigger', 'receiptjet' ),
             array( $this, 'render_trigger_metabox' ),
             self::POST_TYPE,
             'normal',
             'high'
         );
         add_meta_box(
-            'wooprint_rule_filters',
-            __( 'Filters (who & what)', 'si-wooprint-receipts' ),
+            'receiptjet_rule_filters',
+            __( 'Filters (who & what)', 'receiptjet' ),
             array( $this, 'render_filters_metabox' ),
             self::POST_TYPE,
             'normal',
             'high'
         );
         add_meta_box(
-            'wooprint_rule_action',
-            __( 'Action', 'si-wooprint-receipts' ),
+            'receiptjet_rule_action',
+            __( 'Action', 'receiptjet' ),
             array( $this, 'render_action_metabox' ),
             self::POST_TYPE,
             'side',
@@ -79,29 +79,29 @@ class WooPrint_Rule_Engine {
     }
 
     public function render_trigger_metabox( $post ) {
-        wp_nonce_field( 'wooprint_rule_save', 'wooprint_rule_nonce' );
+        wp_nonce_field( 'receiptjet_rule_save', 'receiptjet_rule_nonce' );
 
-        $trigger    = get_post_meta( $post->ID, '_wooprint_trigger', true ) ?: 'new_order';
-        $statuses   = get_post_meta( $post->ID, '_wooprint_trigger_statuses', true ) ?: array();
+        $trigger    = get_post_meta( $post->ID, '_receiptjet_trigger', true ) ?: 'new_order';
+        $statuses   = get_post_meta( $post->ID, '_receiptjet_trigger_statuses', true ) ?: array();
         ?>
         <table class="form-table">
             <tr>
-                <th scope="row"><?php esc_html_e( 'When', 'si-wooprint-receipts' ); ?></th>
+                <th scope="row"><?php esc_html_e( 'When', 'receiptjet' ); ?></th>
                 <td>
-                    <select name="wooprint_trigger" id="wooprint_trigger">
+                    <select name="receiptjet_trigger" id="receiptjet_trigger">
                         <option value="new_order" <?php selected( $trigger, 'new_order' ); ?>>
-                            <?php esc_html_e( 'New order is placed', 'si-wooprint-receipts' ); ?>
+                            <?php esc_html_e( 'New order is placed', 'receiptjet' ); ?>
                         </option>
                         <option value="status_change" <?php selected( $trigger, 'status_change' ); ?>>
-                            <?php esc_html_e( 'Order status changes', 'si-wooprint-receipts' ); ?>
+                            <?php esc_html_e( 'Order status changes', 'receiptjet' ); ?>
                         </option>
                     </select>
                 </td>
             </tr>
-            <tr id="wooprint_trigger_statuses_row" <?php echo 'status_change' !== $trigger ? 'style="display:none;"' : ''; ?>>
-                <th scope="row"><?php esc_html_e( 'On status', 'si-wooprint-receipts' ); ?></th>
+            <tr id="receiptjet_trigger_statuses_row" <?php echo 'status_change' !== $trigger ? 'style="display:none;"' : ''; ?>>
+                <th scope="row"><?php esc_html_e( 'On status', 'receiptjet' ); ?></th>
                 <td>
-                    <select name="wooprint_trigger_statuses[]" multiple style="min-width:200px;height:120px;">
+                    <select name="receiptjet_trigger_statuses[]" multiple style="min-width:200px;height:120px;">
                         <?php foreach ( wc_get_order_statuses() as $key => $label ) : ?>
                             <?php $clean = str_replace( 'wc-', '', $key ); ?>
                             <option value="<?php echo esc_attr( $clean ); ?>" <?php selected( in_array( $clean, $statuses ) ); ?>>
@@ -109,23 +109,23 @@ class WooPrint_Rule_Engine {
                             </option>
                         <?php endforeach; ?>
                     </select>
-                    <p class="description"><?php esc_html_e( 'Hold Ctrl/Cmd to select multiple statuses.', 'si-wooprint-receipts' ); ?></p>
+                    <p class="description"><?php esc_html_e( 'Hold Ctrl/Cmd to select multiple statuses.', 'receiptjet' ); ?></p>
                 </td>
             </tr>
         </table>
         <script>
-        jQuery('#wooprint_trigger').on('change', function() {
-            jQuery('#wooprint_trigger_statuses_row').toggle('status_change' === this.value);
+        jQuery('#receiptjet_trigger').on('change', function() {
+            jQuery('#receiptjet_trigger_statuses_row').toggle('status_change' === this.value);
         });
         </script>
         <?php
     }
 
     public function render_filters_metabox( $post ) {
-        $apply_all = get_post_meta( $post->ID, '_wooprint_apply_all', true );
-        $users     = get_post_meta( $post->ID, '_wooprint_filter_users', true ) ?: array();
-        $roles     = get_post_meta( $post->ID, '_wooprint_filter_roles', true ) ?: array();
-        $categories = get_post_meta( $post->ID, '_wooprint_filter_categories', true ) ?: array();
+        $apply_all = get_post_meta( $post->ID, '_receiptjet_apply_all', true );
+        $users     = get_post_meta( $post->ID, '_receiptjet_filter_users', true ) ?: array();
+        $roles     = get_post_meta( $post->ID, '_receiptjet_filter_roles', true ) ?: array();
+        $categories = get_post_meta( $post->ID, '_receiptjet_filter_categories', true ) ?: array();
 
         if ( !is_array( $users ) ) $users = array();
         if ( !is_array( $roles ) ) $roles = array();
@@ -133,19 +133,19 @@ class WooPrint_Rule_Engine {
         ?>
         <table class="form-table">
             <tr>
-                <th scope="row"><?php esc_html_e( 'Customer Users', 'si-wooprint-receipts' ); ?></th>
+                <th scope="row"><?php esc_html_e( 'Customer Users', 'receiptjet' ); ?></th>
                 <td>
                     <label>
-                        <input type="checkbox" name="wooprint_apply_all" value="1" <?php checked( $apply_all, '1' ); ?>>
-                        <?php esc_html_e( 'Apply to all customers', 'si-wooprint-receipts' ); ?>
+                        <input type="checkbox" name="receiptjet_apply_all" value="1" <?php checked( $apply_all, '1' ); ?>>
+                        <?php esc_html_e( 'Apply to all customers', 'receiptjet' ); ?>
                     </label>
-                    <p class="description"><?php esc_html_e( 'When checked, rule applies to every order regardless of who placed it.', 'si-wooprint-receipts' ); ?></p>
+                    <p class="description"><?php esc_html_e( 'When checked, rule applies to every order regardless of who placed it.', 'receiptjet' ); ?></p>
                 </td>
             </tr>
             <tr>
-                <th scope="row"><?php esc_html_e( 'Specific Users', 'si-wooprint-receipts' ); ?></th>
+                <th scope="row"><?php esc_html_e( 'Specific Users', 'receiptjet' ); ?></th>
                 <td>
-                    <select name="wooprint_filter_users[]" multiple style="min-width:250px;height:100px;">
+                    <select name="receiptjet_filter_users[]" multiple style="min-width:250px;height:100px;">
                         <?php
                         $all_users = get_users( array( 'fields' => array( 'ID', 'display_name' ), 'number' => 200 ) );
                         foreach ( $all_users as $u ) :
@@ -155,13 +155,13 @@ class WooPrint_Rule_Engine {
                             </option>
                         <?php endforeach; ?>
                     </select>
-                    <p class="description"><?php esc_html_e( 'Only apply when order is placed by these users (customers).', 'si-wooprint-receipts' ); ?></p>
+                    <p class="description"><?php esc_html_e( 'Only apply when order is placed by these users (customers).', 'receiptjet' ); ?></p>
                 </td>
             </tr>
             <tr>
-                <th scope="row"><?php esc_html_e( 'Customer Roles', 'si-wooprint-receipts' ); ?></th>
+                <th scope="row"><?php esc_html_e( 'Customer Roles', 'receiptjet' ); ?></th>
                 <td>
-                    <select name="wooprint_filter_roles[]" multiple style="min-width:250px;height:80px;">
+                    <select name="receiptjet_filter_roles[]" multiple style="min-width:250px;height:80px;">
                         <?php
                         foreach ( wp_roles()->get_names() as $key => $label ) :
                         ?>
@@ -173,23 +173,24 @@ class WooPrint_Rule_Engine {
                 </td>
             </tr>
             <tr>
-                <th scope="row"><?php esc_html_e( 'Product Categories', 'si-wooprint-receipts' ); ?></th>
+                <th scope="row"><?php esc_html_e( 'Product Categories', 'receiptjet' ); ?></th>
                 <td>
-                    <p class="description"><?php esc_html_e( 'Filter by product categories is available in the PRO version.', 'si-wooprint-receipts' ); ?></p>
+                    <p class="description"><?php esc_html_e( 'Filter by product categories is available in the PRO version.', 'receiptjet' ); ?></p>
                 </td>
             </tr>
         </table>
         <?php
+        echo apply_filters( 'receiptjet_rule_metabox_filters', '', $post->ID );
     }
 
     public function render_action_metabox( $post ) {
-        $printers = WooPrint_Printer::get_all_printers();
-        $printer  = get_post_meta( $post->ID, '_wooprint_target_printer', true );
+        $printers = ReceiptJet_Printer::get_all_printers();
+        $printer  = get_post_meta( $post->ID, '_receiptjet_target_printer', true );
         ?>
-        <p><strong><?php esc_html_e( 'Send to printer', 'si-wooprint-receipts' ); ?></strong></p>
+        <p><strong><?php esc_html_e( 'Send to printer', 'receiptjet' ); ?></strong></p>
         <p>
-            <select name="wooprint_target_printer" style="width:100%;">
-                <option value="">— <?php esc_html_e( 'Select Printer', 'si-wooprint-receipts' ); ?> —</option>
+            <select name="receiptjet_target_printer" style="width:100%;">
+                <option value="">— <?php esc_html_e( 'Select Printer', 'receiptjet' ); ?> —</option>
                 <?php foreach ( $printers as $p ) : ?>
                     <option value="<?php echo esc_attr( $p->ID ); ?>" <?php selected( $printer, $p->ID ); ?>>
                         <?php echo esc_html( $p->post_title ); ?>
@@ -197,47 +198,47 @@ class WooPrint_Rule_Engine {
                 <?php endforeach; ?>
             </select>
         </p>
-        <p class="description"><?php esc_html_e( 'When this rule matches, a print job is sent to the selected printer.', 'si-wooprint-receipts' ); ?></p>
+        <p class="description"><?php esc_html_e( 'When this rule matches, a print job is sent to the selected printer.', 'receiptjet' ); ?></p>
         <?php
     }
 
     public function save_meta( $post_id, $post ) {
-        if ( !isset( $_POST['wooprint_rule_nonce'] ) || !wp_verify_nonce( wp_unslash( $_POST['wooprint_rule_nonce'] ), 'wooprint_rule_save' ) ) {
+        if ( !isset( $_POST['receiptjet_rule_nonce'] ) || !wp_verify_nonce( wp_unslash( $_POST['receiptjet_rule_nonce'] ), 'receiptjet_rule_save' ) ) {
             return;
         }
         if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
             return;
         }
 
-        update_post_meta( $post_id, '_wooprint_trigger', sanitize_text_field( wp_unslash( $_POST['wooprint_trigger'] ?? 'new_order' ) ) );
+        update_post_meta( $post_id, '_receiptjet_trigger', sanitize_text_field( wp_unslash( $_POST['receiptjet_trigger'] ?? 'new_order' ) ) );
 
-        $statuses = isset( $_POST['wooprint_trigger_statuses'] ) ? array_map( 'sanitize_text_field', wp_unslash( $_POST['wooprint_trigger_statuses'] ) ) : array();
-        update_post_meta( $post_id, '_wooprint_trigger_statuses', $statuses );
+        $statuses = isset( $_POST['receiptjet_trigger_statuses'] ) ? array_map( 'sanitize_text_field', wp_unslash( $_POST['receiptjet_trigger_statuses'] ) ) : array();
+        update_post_meta( $post_id, '_receiptjet_trigger_statuses', $statuses );
 
-        $apply_all = isset( $_POST['wooprint_apply_all'] ) ? '1' : '0';
-        update_post_meta( $post_id, '_wooprint_apply_all', $apply_all );
+        $apply_all = isset( $_POST['receiptjet_apply_all'] ) ? '1' : '0';
+        update_post_meta( $post_id, '_receiptjet_apply_all', $apply_all );
 
-        $users = isset( $_POST['wooprint_filter_users'] ) ? array_map( 'absint', $_POST['wooprint_filter_users'] ) : array();
-        update_post_meta( $post_id, '_wooprint_filter_users', $users );
+        $users = isset( $_POST['receiptjet_filter_users'] ) ? array_map( 'absint', $_POST['receiptjet_filter_users'] ) : array();
+        update_post_meta( $post_id, '_receiptjet_filter_users', $users );
 
-        $roles = isset( $_POST['wooprint_filter_roles'] ) ? array_map( 'sanitize_text_field', wp_unslash( $_POST['wooprint_filter_roles'] ) ) : array();
-        update_post_meta( $post_id, '_wooprint_filter_roles', $roles );
+        $roles = isset( $_POST['receiptjet_filter_roles'] ) ? array_map( 'sanitize_text_field', wp_unslash( $_POST['receiptjet_filter_roles'] ) ) : array();
+        update_post_meta( $post_id, '_receiptjet_filter_roles', $roles );
 
-        $printer = isset( $_POST['wooprint_target_printer'] ) ? absint( $_POST['wooprint_target_printer'] ) : 0;
-        update_post_meta( $post_id, '_wooprint_target_printer', $printer );
+        $printer = isset( $_POST['receiptjet_target_printer'] ) ? absint( $_POST['receiptjet_target_printer'] ) : 0;
+        update_post_meta( $post_id, '_receiptjet_target_printer', $printer );
     }
 
     public function columns( $columns ) {
         $cols = array();
         foreach ( $columns as $k => $v ) {
             if ( 'cb' === $k ) {
-                $cols['order'] = '<span class="dashicons dashicons-menu" style="font-size:16px;width:16px;height:16px;" title="' . esc_attr__( 'Drag to reorder', 'si-wooprint-receipts' ) . '"></span>';
+                $cols['order'] = '<span class="dashicons dashicons-menu" style="font-size:16px;width:16px;height:16px;" title="' . esc_attr__( 'Drag to reorder', 'receiptjet' ) . '"></span>';
             }
             $cols[ $k ] = $v;
             if ( 'title' === $k ) {
-                $cols['trigger']  = __( 'Trigger', 'si-wooprint-receipts' );
-                $cols['printer']  = __( 'Printer', 'si-wooprint-receipts' );
-                $cols['priority'] = __( 'Priority', 'si-wooprint-receipts' );
+                $cols['trigger']  = __( 'Trigger', 'receiptjet' );
+                $cols['printer']  = __( 'Printer', 'receiptjet' );
+                $cols['priority'] = __( 'Priority', 'receiptjet' );
             }
         }
         return $cols;
@@ -245,14 +246,14 @@ class WooPrint_Rule_Engine {
 
     public function column_data( $column, $post_id ) {
         if ( 'order' === $column ) {
-            echo '<span class="dashicons dashicons-menu wooprint-drag-handle" style="font-size:16px;width:16px;height:16px;"></span>';
+            echo '<span class="dashicons dashicons-menu receiptjet-drag-handle" style="font-size:16px;width:16px;height:16px;"></span>';
         }
         if ( 'trigger' === $column ) {
-            $t = get_post_meta( $post_id, '_wooprint_trigger', true );
-            echo 'new_order' === $t ? esc_html__( 'New Order', 'si-wooprint-receipts' ) : esc_html__( 'Status Change', 'si-wooprint-receipts' );
+            $t = get_post_meta( $post_id, '_receiptjet_trigger', true );
+            echo 'new_order' === $t ? esc_html__( 'New Order', 'receiptjet' ) : esc_html__( 'Status Change', 'receiptjet' );
         }
         if ( 'printer' === $column ) {
-            $pid = get_post_meta( $post_id, '_wooprint_target_printer', true );
+            $pid = get_post_meta( $post_id, '_receiptjet_target_printer', true );
             if ( $pid ) {
                 $p = get_post( $pid );
                 echo $p ? esc_html( $p->post_title ) : '—';
@@ -266,7 +267,7 @@ class WooPrint_Rule_Engine {
     }
 
     public function ajax_save_order() {
-        check_ajax_referer( 'wooprint_print', 'nonce' );
+        check_ajax_referer( 'receiptjet_print', 'nonce' );
         if ( !current_user_can( 'edit_shop_orders' ) ) {
             wp_die( -1 );
         }
@@ -311,30 +312,30 @@ class WooPrint_Rule_Engine {
                 continue;
             }
 
-            $product_match = apply_filters( 'wooprint_rule_match', true, $rule, $order );
+            $product_match = apply_filters( 'receiptjet_rule_match', true, $rule, $order );
             if ( !$product_match ) {
                 continue;
             }
 
-            $printer_id = get_post_meta( $rule->ID, '_wooprint_target_printer', true );
+            $printer_id = get_post_meta( $rule->ID, '_receiptjet_target_printer', true );
             if ( !$printer_id ) {
                 continue;
             }
 
-            $copies = get_post_meta( $printer_id, '_wooprint_copies', true ) ?: 1;
+            $copies = get_post_meta( $printer_id, '_receiptjet_copies', true ) ?: 1;
             for ( $i = 0; $i < intval( $copies ); $i++ ) {
-                WooPrint_Queue::instance()->add_job( $order_id, $rule->ID, $printer_id );
+                ReceiptJet_Queue::instance()->add_job( $order_id, $rule->ID, $printer_id );
             }
         }
     }
 
     private function match_trigger( $rule, $trigger, $status ) {
-        $rule_trigger = get_post_meta( $rule->ID, '_wooprint_trigger', true );
+        $rule_trigger = get_post_meta( $rule->ID, '_receiptjet_trigger', true );
         if ( $rule_trigger !== $trigger ) {
             return false;
         }
         if ( 'status_change' === $trigger && !empty( $status ) ) {
-            $statuses = get_post_meta( $rule->ID, '_wooprint_trigger_statuses', true );
+            $statuses = get_post_meta( $rule->ID, '_receiptjet_trigger_statuses', true );
             if ( is_array( $statuses ) && !empty( $statuses ) && !in_array( $status, $statuses ) ) {
                 return false;
             }
@@ -343,19 +344,19 @@ class WooPrint_Rule_Engine {
     }
 
     private function match_users( $rule, $order ) {
-        $apply_all = get_post_meta( $rule->ID, '_wooprint_apply_all', true );
+        $apply_all = get_post_meta( $rule->ID, '_receiptjet_apply_all', true );
         if ( '1' === $apply_all ) {
             return true;
         }
 
         $customer_id = $order->get_customer_id();
 
-        $users = get_post_meta( $rule->ID, '_wooprint_filter_users', true );
+        $users = get_post_meta( $rule->ID, '_receiptjet_filter_users', true );
         if ( is_array( $users ) && !empty( $users ) && in_array( $customer_id, $users ) ) {
             return true;
         }
 
-        $roles = get_post_meta( $rule->ID, '_wooprint_filter_roles', true );
+        $roles = get_post_meta( $rule->ID, '_receiptjet_filter_roles', true );
         if ( is_array( $roles ) && !empty( $roles ) && $customer_id ) {
             $user = get_userdata( $customer_id );
             if ( $user && !empty( array_intersect( $roles, $user->roles ) ) ) {
@@ -363,7 +364,7 @@ class WooPrint_Rule_Engine {
             }
         }
 
-        $apply_all_meta = get_post_meta( $rule->ID, '_wooprint_apply_all', true );
+        $apply_all_meta = get_post_meta( $rule->ID, '_receiptjet_apply_all', true );
         if ( '1' !== $apply_all_meta && empty( $users ) && empty( $roles ) ) {
             return true;
         }

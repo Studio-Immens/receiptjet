@@ -1,4 +1,4 @@
-=== SI Print Receipts - POS Receipt & Thermal Printer for WooCommerce ===
+=== ReceiptJet - POS Receipt & Thermal Printer for WooCommerce ===
 Contributors: studioimmens
 Tags: woocommerce receipt, pos receipt, thermal printer, order print, receipt printer, kitchen printer, restaurant printing
 Requires at least: 5.8
@@ -15,7 +15,7 @@ Generate professional, customizable POS receipts for WooCommerce orders. Perfect
 
 == Description ==
 
-SI Print Receipts transforms your WooCommerce orders into clean, professional POS receipts ready for printing. Whether you run a retail store, restaurant, bar, or any physical business using WooCommerce as your POS system, SI Print Receipts gives you and your customers a polished receipt in seconds.
+ReceiptJet transforms your WooCommerce orders into clean, professional POS receipts ready for printing. Whether you run a retail store, restaurant, bar, or any physical business using WooCommerce as your POS system, ReceiptJet gives you and your customers a polished receipt in seconds.
 
 = Features =
 
@@ -27,7 +27,7 @@ SI Print Receipts transforms your WooCommerce orders into clean, professional PO
 * **Configurable columns** - Choose which columns to display (ID, Quantity, Product Name, Total)
 * **Product name truncation** - Set a character limit for product names (ideal for thermal printers)
 * **Paper width support** - Compatible with 80mm and 58mm thermal paper
-* **Shortcode support** - Use `[wooprint_receipt]` anywhere on your site
+* **Shortcode support** - Use `[receiptjet_receipt]` anywhere on your site
 * **HPOS compatible** - Full support for WooCommerce High-Performance Order Storage
 * **Print preview** - Preview receipts before printing
 * **Auto-print rules** - Automatically print receipts when orders are placed or status changes
@@ -44,14 +44,14 @@ SI Print Receipts transforms your WooCommerce orders into clean, professional PO
 
 = Integration =
 
-SI Print Receipts integrates seamlessly with Studio Immens Quick Order for restaurant table management. The PRO version adds direct ESC/POS printing to thermal printers over network, USB, or serial connection.
+ReceiptJet integrates seamlessly with Studio Immens Quick Order for restaurant table management. The PRO version adds direct ESC/POS printing to thermal printers over network, USB, or serial connection.
 
 == Installation ==
 
 1. Go to Plugins > Add New in your WordPress admin
-2. Search for "SI Print Receipts"
+2. Search for "ReceiptJet"
 3. Click Install Now, then Activate
-4. Go to WooCommerce > SI Print Receipts to configure your settings
+4. Go to WooCommerce > ReceiptJet to configure your settings
 5. Upload your logo and customize header/footer text
 6. Create printers and auto-print rules under WooCommerce > Printers
 7. Start printing receipts directly from your order pages
@@ -60,7 +60,7 @@ SI Print Receipts integrates seamlessly with Studio Immens Quick Order for resta
 
 = Do I need any other plugin? =
 
-No. SI Print Receipts works standalone with WooCommerce. No additional plugins required.
+No. ReceiptJet works standalone with WooCommerce. No additional plugins required.
 
 = Which paper sizes are supported? =
 
@@ -72,7 +72,7 @@ Yes. Customers can print receipts from the order thank you page and their My Acc
 
 = Is it compatible with HPOS? =
 
-Yes. SI Print Receipts fully supports WooCommerce High-Performance Order Storage (HPOS).
+Yes. ReceiptJet fully supports WooCommerce High-Performance Order Storage (HPOS).
 
 = Can I customize the receipt? =
 
@@ -84,7 +84,7 @@ Create print rules that automatically print receipts when a new order is placed 
 
 = Does it work with Quick Order? =
 
-Yes. SI Print Receipts integrates with Studio Immens Quick Order for complete restaurant ordering and printing.
+Yes. ReceiptJet integrates with Studio Immens Quick Order for complete restaurant ordering and printing.
 
 == Screenshots ==
 

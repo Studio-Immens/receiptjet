@@ -1,7 +1,7 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 
-class WooPrint_Frontend {
+class ReceiptJet_Frontend {
 
     private static $instance = null;
 
@@ -15,11 +15,11 @@ class WooPrint_Frontend {
     private function __construct() {
         add_action( 'woocommerce_order_details_after_order_table', array( $this, 'add_print_button_my_account' ), 10, 1 );
         add_action( 'woocommerce_thankyou', array( $this, 'add_print_button_thankyou' ), 10, 1 );
-        add_shortcode( 'wooprint_receipt', array( $this, 'shortcode_print_button' ) );
+        add_shortcode( 'receiptjet_receipt', array( $this, 'shortcode_print_button' ) );
 
         add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_frontend_assets' ) );
-        add_action( 'wp_ajax_wooprint_get_receipt', array( $this, 'ajax_get_receipt_frontend' ) );
-        add_action( 'wp_ajax_nopriv_wooprint_get_receipt', array( $this, 'ajax_get_receipt_frontend' ) );
+        add_action( 'wp_ajax_receiptjet_get_receipt', array( $this, 'ajax_get_receipt_frontend' ) );
+        add_action( 'wp_ajax_nopriv_receiptjet_get_receipt', array( $this, 'ajax_get_receipt_frontend' ) );
     }
 
     private function customer_can_print( $order_id ) {
@@ -52,12 +52,12 @@ class WooPrint_Frontend {
         }
 
         if ( empty( $label ) ) {
-            $label = __( 'Print Receipt', 'si-wooprint-receipts' );
+            $label = __( 'Print Receipt', 'receiptjet' );
         }
 
         ob_start();
         ?>
-        <button type="button" class="button wooprint-print-btn-front" data-order-id="<?php echo esc_attr( $order_id ); ?>">
+        <button type="button" class="button receiptjet-print-btn-front" data-order-id="<?php echo esc_attr( $order_id ); ?>">
             <span class="dashicons dashicons-printer"></span>
             <?php echo esc_html( $label ); ?>
         </button>
@@ -79,8 +79,8 @@ class WooPrint_Frontend {
     public function shortcode_print_button( $atts ) {
         $atts = shortcode_atts( array(
             'order_id' => 0,
-            'label'    => __( 'Print Receipt', 'si-wooprint-receipts' ),
-        ), $atts, 'wooprint_receipt' );
+            'label'    => __( 'Print Receipt', 'receiptjet' ),
+        ), $atts, 'receiptjet_receipt' );
 
         $order_id = absint( $atts['order_id'] );
         if ( !$order_id ) {
@@ -91,33 +91,33 @@ class WooPrint_Frontend {
     }
 
     public function enqueue_frontend_assets() {
-        if ( wp_script_is( 'wooprint-admin', 'enqueued' ) ) {
+        if ( wp_script_is( 'receiptjet-admin', 'enqueued' ) ) {
             return;
         }
         wp_enqueue_style( 'dashicons' );
-        wp_enqueue_style( 'wooprint-frontend', SI_WOOPRINT_URL . 'assets/css/admin.css', array(), SI_WOOPRINT_VERSION );
-        wp_enqueue_script( 'wooprint-admin', SI_WOOPRINT_URL . 'assets/js/admin.js', array( 'jquery' ), SI_WOOPRINT_VERSION, true );
-        wp_localize_script( 'wooprint-admin', 'wooprintAdmin', array(
+        wp_enqueue_style( 'receiptjet-frontend', RECEIPTJET_URL . 'assets/css/admin.css', array(), RECEIPTJET_VERSION );
+        wp_enqueue_script( 'receiptjet-admin', RECEIPTJET_URL . 'assets/js/admin.js', array( 'jquery' ), RECEIPTJET_VERSION, true );
+        wp_localize_script( 'receiptjet-admin', 'receiptjetAdmin', array(
             'ajaxUrl' => admin_url( 'admin-ajax.php' ),
-            'nonce'   => wp_create_nonce( 'wooprint_print' ),
+            'nonce'   => wp_create_nonce( 'receiptjet_print' ),
             'label'   => array(
-                'printing' => __( 'Printing...', 'si-wooprint-receipts' ),
-                'error'    => __( 'Error generating receipt.', 'si-wooprint-receipts' ),
+                'printing' => __( 'Printing...', 'receiptjet' ),
+                'error'    => __( 'Error generating receipt.', 'receiptjet' ),
             ),
         ) );
     }
 
     public function ajax_get_receipt_frontend() {
-        check_ajax_referer( 'wooprint_print', 'nonce' );
+        check_ajax_referer( 'receiptjet_print', 'nonce' );
 
         $order_id = isset( $_POST['order_id'] ) ? absint( $_POST['order_id'] ) : 0;
         if ( !$order_id || !$this->customer_can_print( $order_id ) ) {
-            wp_send_json_error( array( 'message' => __( 'You do not have permission to print this receipt.', 'si-wooprint-receipts' ) ) );
+            wp_send_json_error( array( 'message' => __( 'You do not have permission to print this receipt.', 'receiptjet' ) ) );
         }
 
-        $html = WooPrint_Renderer::instance()->get_print_view( $order_id );
+        $html = ReceiptJet_Renderer::instance()->get_print_view( $order_id );
         if ( empty( $html ) ) {
-            wp_send_json_error( array( 'message' => __( 'Order not found.', 'si-wooprint-receipts' ) ) );
+            wp_send_json_error( array( 'message' => __( 'Order not found.', 'receiptjet' ) ) );
         }
 
         wp_send_json_success( array( 'html' => $html ) );

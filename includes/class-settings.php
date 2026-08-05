@@ -1,12 +1,12 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 
-class WooPrint_Settings {
+class ReceiptJet_Settings {
 
     private static $instance = null;
-    private $option_group = 'wooprint_settings';
-    private $option_name  = 'wooprint_settings';
-    private $page_slug    = 'wooprint-settings';
+    private $option_group = 'receiptjet_settings';
+    private $option_name  = 'receiptjet_settings';
+    private $page_slug    = 'receiptjet-settings';
 
     private $defaults = array(
         'header_image'        => '',
@@ -37,8 +37,8 @@ class WooPrint_Settings {
     public function add_admin_menu() {
         add_submenu_page(
             'woocommerce',
-            __( 'SI Print Receipts', 'si-wooprint-receipts' ),
-            __( 'SI Print Receipts', 'si-wooprint-receipts' ),
+            __( 'ReceiptJet', 'receiptjet' ),
+            __( 'ReceiptJet', 'receiptjet' ),
             'manage_woocommerce',
             $this->page_slug,
             array( $this, 'render_settings_page' )
@@ -55,50 +55,50 @@ class WooPrint_Settings {
         );
 
         add_settings_section(
-            'wooprint_general',
-            __( 'General Settings', 'si-wooprint-receipts' ),
+            'receiptjet_general',
+            __( 'General Settings', 'receiptjet' ),
             null,
             $this->page_slug
         );
 
         add_settings_field(
             'header_image',
-            __( 'Header Image', 'si-wooprint-receipts' ),
+            __( 'Header Image', 'receiptjet' ),
             array( $this, 'field_header_image' ),
             $this->page_slug,
-            'wooprint_general'
+            'receiptjet_general'
         );
 
         add_settings_field(
             'chest_text',
-            __( 'Header Text', 'si-wooprint-receipts' ),
+            __( 'Header Text', 'receiptjet' ),
             array( $this, 'field_textarea' ),
             $this->page_slug,
-            'wooprint_general',
-            array( 'key' => 'chest_text', 'desc' => __( 'Additional text displayed at the top of the receipt', 'si-wooprint-receipts' ) )
+            'receiptjet_general',
+            array( 'key' => 'chest_text', 'desc' => __( 'Additional text displayed at the top of the receipt', 'receiptjet' ) )
         );
 
         add_settings_field(
             'foot_text',
-            __( 'Footer Text', 'si-wooprint-receipts' ),
+            __( 'Footer Text', 'receiptjet' ),
             array( $this, 'field_textarea' ),
             $this->page_slug,
-            'wooprint_general',
-            array( 'key' => 'foot_text', 'desc' => __( 'Additional text displayed at the bottom of the receipt', 'si-wooprint-receipts' ) )
+            'receiptjet_general',
+            array( 'key' => 'foot_text', 'desc' => __( 'Additional text displayed at the bottom of the receipt', 'receiptjet' ) )
         );
 
         add_settings_section(
-            'wooprint_columns',
-            __( 'Table Columns', 'si-wooprint-receipts' ),
+            'receiptjet_columns',
+            __( 'Table Columns', 'receiptjet' ),
             null,
             $this->page_slug
         );
 
         $columns = array(
-            'show_column_id'    => __( 'Product ID', 'si-wooprint-receipts' ),
-            'show_column_qty'   => __( 'Quantity', 'si-wooprint-receipts' ),
-            'show_column_name'  => __( 'Product Name', 'si-wooprint-receipts' ),
-            'show_column_total' => __( 'Line Total', 'si-wooprint-receipts' ),
+            'show_column_id'    => __( 'Product ID', 'receiptjet' ),
+            'show_column_qty'   => __( 'Quantity', 'receiptjet' ),
+            'show_column_name'  => __( 'Product Name', 'receiptjet' ),
+            'show_column_total' => __( 'Line Total', 'receiptjet' ),
         );
 
         foreach ( $columns as $key => $label ) {
@@ -107,49 +107,49 @@ class WooPrint_Settings {
                 $label,
                 array( $this, 'field_checkbox' ),
                 $this->page_slug,
-                'wooprint_columns',
+                'receiptjet_columns',
                 array( 'key' => $key )
             );
         }
 
         add_settings_field(
             'name_truncate',
-            __( 'Product Name Truncation', 'si-wooprint-receipts' ),
+            __( 'Product Name Truncation', 'receiptjet' ),
             array( $this, 'field_name_truncate' ),
             $this->page_slug,
-            'wooprint_columns'
+            'receiptjet_columns'
         );
 
         add_settings_section(
-            'wooprint_advanced',
-            __( 'Advanced Settings', 'si-wooprint-receipts' ),
+            'receiptjet_advanced',
+            __( 'Advanced Settings', 'receiptjet' ),
             null,
             $this->page_slug
         );
 
         add_settings_field(
             'paper_width',
-            __( 'Paper Width', 'si-wooprint-receipts' ),
+            __( 'Paper Width', 'receiptjet' ),
             array( $this, 'field_paper_width' ),
             $this->page_slug,
-            'wooprint_advanced'
+            'receiptjet_advanced'
         );
 
         add_settings_field(
             'show_billing_info',
-            __( 'Show Billing Info', 'si-wooprint-receipts' ),
+            __( 'Show Billing Info', 'receiptjet' ),
             array( $this, 'field_checkbox' ),
             $this->page_slug,
-            'wooprint_advanced',
+            'receiptjet_advanced',
             array( 'key' => 'show_billing_info' )
         );
 
         add_settings_field(
             'show_order_notes',
-            __( 'Show Order Notes', 'si-wooprint-receipts' ),
+            __( 'Show Order Notes', 'receiptjet' ),
             array( $this, 'field_checkbox' ),
             $this->page_slug,
-            'wooprint_advanced',
+            'receiptjet_advanced',
             array( 'key' => 'show_order_notes' )
         );
     }
@@ -212,10 +212,10 @@ class WooPrint_Settings {
                 ?>
             </form>
             <hr>
-            <h2><?php esc_html_e( 'Quick Links', 'si-wooprint-receipts' ); ?></h2>
+            <h2><?php esc_html_e( 'Quick Links', 'receiptjet' ); ?></h2>
             <p>
                 <a href="<?php echo esc_url( admin_url( 'edit.php?post_type=shop_order' ) ); ?>" class="button">
-                    <?php esc_html_e( 'View Orders', 'si-wooprint-receipts' ); ?>
+                    <?php esc_html_e( 'View Orders', 'receiptjet' ); ?>
                 </a>
             </p>
         </div>
@@ -226,20 +226,20 @@ class WooPrint_Settings {
         $value = $this->get_option( 'header_image' );
         $preview = $value ? wp_get_attachment_image_url( $value, 'medium' ) : '';
         ?>
-        <div class="wooprint-image-field">
-            <input type="hidden" name="wooprint_settings[header_image]" id="wooprint_header_image" value="<?php echo esc_attr( $value ); ?>">
-            <div id="wooprint-header-preview">
+        <div class="receiptjet-image-field">
+            <input type="hidden" name="receiptjet_settings[header_image]" id="receiptjet_header_image" value="<?php echo esc_attr( $value ); ?>">
+            <div id="receiptjet-header-preview">
                 <?php if ( $preview ) : ?>
                     <img src="<?php echo esc_url( $preview ); ?>" style="max-width:200px;height:auto;display:block;margin-bottom:8px;">
                 <?php endif; ?>
             </div>
-            <button type="button" class="button" id="wooprint-upload-header">
-                <?php esc_html_e( 'Select Image', 'si-wooprint-receipts' ); ?>
+            <button type="button" class="button" id="receiptjet-upload-header">
+                <?php esc_html_e( 'Select Image', 'receiptjet' ); ?>
             </button>
-            <button type="button" class="button" id="wooprint-remove-header" <?php echo $value ? '' : 'style="display:none;"'; ?>>
-                <?php esc_html_e( 'Remove', 'si-wooprint-receipts' ); ?>
+            <button type="button" class="button" id="receiptjet-remove-header" <?php echo $value ? '' : 'style="display:none;"'; ?>>
+                <?php esc_html_e( 'Remove', 'receiptjet' ); ?>
             </button>
-            <p class="description"><?php esc_html_e( 'Recommended: 400x100px (PNG or JPG)', 'si-wooprint-receipts' ); ?></p>
+            <p class="description"><?php esc_html_e( 'Recommended: 400x100px (PNG or JPG)', 'receiptjet' ); ?></p>
         </div>
         <?php
     }
@@ -247,7 +247,7 @@ class WooPrint_Settings {
     public function field_textarea( $args ) {
         $value = $this->get_option( $args['key'] );
         ?>
-        <textarea name="wooprint_settings[<?php echo esc_attr( $args['key'] ); ?>]" rows="3" class="large-text"><?php echo esc_textarea( $value ); ?></textarea>
+        <textarea name="receiptjet_settings[<?php echo esc_attr( $args['key'] ); ?>]" rows="3" class="large-text"><?php echo esc_textarea( $value ); ?></textarea>
         <?php if ( !empty( $args['desc'] ) ) : ?>
             <p class="description"><?php echo esc_html( $args['desc'] ); ?></p>
         <?php endif; ?>
@@ -258,8 +258,8 @@ class WooPrint_Settings {
         $value = $this->get_option( $args['key'] );
         ?>
         <label>
-            <input type="checkbox" name="wooprint_settings[<?php echo esc_attr( $args['key'] ); ?>]" value="1" <?php checked( $value, 'yes' ); ?>>
-            <?php esc_html_e( 'Visible', 'si-wooprint-receipts' ); ?>
+            <input type="checkbox" name="receiptjet_settings[<?php echo esc_attr( $args['key'] ); ?>]" value="1" <?php checked( $value, 'yes' ); ?>>
+            <?php esc_html_e( 'Visible', 'receiptjet' ); ?>
         </label>
         <?php
     }
@@ -267,19 +267,19 @@ class WooPrint_Settings {
     public function field_name_truncate() {
         $value = $this->get_option( 'name_truncate' );
         ?>
-        <input type="number" name="wooprint_settings[name_truncate]" value="<?php echo esc_attr( $value ); ?>" min="-1" step="1" class="small-text">
-        <p class="description"><?php esc_html_e( 'Maximum characters for product name. Set -1 for no limit.', 'si-wooprint-receipts' ); ?></p>
+        <input type="number" name="receiptjet_settings[name_truncate]" value="<?php echo esc_attr( $value ); ?>" min="-1" step="1" class="small-text">
+        <p class="description"><?php esc_html_e( 'Maximum characters for product name. Set -1 for no limit.', 'receiptjet' ); ?></p>
         <?php
     }
 
     public function field_paper_width() {
         $value = $this->get_option( 'paper_width' );
         ?>
-        <select name="wooprint_settings[paper_width]">
+        <select name="receiptjet_settings[paper_width]">
             <option value="80mm" <?php selected( $value, '80mm' ); ?>>80mm</option>
             <option value="58mm" <?php selected( $value, '58mm' ); ?>>58mm</option>
         </select>
-        <p class="description"><?php esc_html_e( 'Select your thermal printer paper width.', 'si-wooprint-receipts' ); ?></p>
+        <p class="description"><?php esc_html_e( 'Select your thermal printer paper width.', 'receiptjet' ); ?></p>
         <?php
     }
 }

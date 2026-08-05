@@ -1,7 +1,7 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 
-class WooPrint_Renderer {
+class ReceiptJet_Renderer {
 
     private static $instance = null;
 
@@ -20,7 +20,7 @@ class WooPrint_Renderer {
             return '';
         }
 
-        $settings = WooPrint_Settings::instance()->get_option();
+        $settings = ReceiptJet_Settings::instance()->get_option();
         $data     = $this->build_data( $order, $settings );
         $html     = $this->render_html( $data, $settings );
 
@@ -96,7 +96,7 @@ class WooPrint_Renderer {
         <head>
             <meta charset="UTF-8">
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title><?php esc_html_e( 'Receipt', 'si-wooprint-receipts' ); ?> - #<?php echo esc_html( $data['order_id'] ); ?></title>
+            <title><?php esc_html_e( 'Receipt', 'receiptjet' ); ?> - #<?php echo esc_html( $data['order_id'] ); ?></title>
             <style>
                 <?php $this->render_inline_css( $settings ); ?>
             </style>
@@ -115,16 +115,16 @@ class WooPrint_Renderer {
     }
 
     public function render_receipt( $data, $settings = array() ) {
-        $template = SI_WOOPRINT_PATH . 'templates/receipt.php';
-        if ( file_exists( get_stylesheet_directory() . '/si-wooprint-receipts/receipt.php' ) ) {
-            $template = get_stylesheet_directory() . '/si-wooprint-receipts/receipt.php';
+        $template = RECEIPTJET_PATH . 'templates/receipt.php';
+        if ( file_exists( get_stylesheet_directory() . '/receiptjet/receipt.php' ) ) {
+            $template = get_stylesheet_directory() . '/receiptjet/receipt.php';
         }
         include $template;
     }
 
     private function render_inline_css( $settings ) {
         $width = isset( $settings['paper_width'] ) ? $settings['paper_width'] : '80mm';
-        $css_file = SI_WOOPRINT_PATH . 'assets/css/print.css';
+        $css_file = RECEIPTJET_PATH . 'assets/css/print.css';
         if ( file_exists( $css_file ) ) {
             $css = file_get_contents( $css_file );
             $css = str_replace( '{paper_width}', $width, $css );
@@ -133,7 +133,7 @@ class WooPrint_Renderer {
     }
 
     public function ajax_get_receipt() {
-        check_ajax_referer( 'wooprint_print', 'nonce' );
+        check_ajax_referer( 'receiptjet_print', 'nonce' );
 
         $order_id = isset( $_POST['order_id'] ) ? absint( $_POST['order_id'] ) : 0;
         if ( !$order_id ) {
@@ -146,14 +146,14 @@ class WooPrint_Renderer {
 
         $html = $this->get_print_view( $order_id );
         if ( empty( $html ) ) {
-            wp_send_json_error( array( 'message' => __( 'Order not found.', 'si-wooprint-receipts' ) ) );
+            wp_send_json_error( array( 'message' => __( 'Order not found.', 'receiptjet' ) ) );
         }
 
         wp_send_json_success( array( 'html' => $html ) );
     }
 
     public function ajax_get_bulk_receipts() {
-        check_ajax_referer( 'wooprint_print', 'nonce' );
+        check_ajax_referer( 'receiptjet_print', 'nonce' );
 
         if ( !current_user_can( 'edit_shop_orders' ) ) {
             wp_die( -1 );
@@ -170,7 +170,7 @@ class WooPrint_Renderer {
         }
 
         if ( empty( $html_parts ) ) {
-            wp_send_json_error( array( 'message' => __( 'No valid orders found.', 'si-wooprint-receipts' ) ) );
+            wp_send_json_error( array( 'message' => __( 'No valid orders found.', 'receiptjet' ) ) );
         }
 
         $combined = implode( '<div class="page-break"></div>', $html_parts );

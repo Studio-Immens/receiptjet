@@ -1,10 +1,10 @@
 (function($) {
     'use strict';
 
-    function wooprint_open_print_window(html) {
+    function receiptjet_open_print_window(html) {
         var win = window.open('', '_blank');
         if (!win) {
-            alert(wooprintAdmin.label.error);
+            alert(receiptjetAdmin.label.error);
             return;
         }
         win.document.write(html);
@@ -12,42 +12,42 @@
         win.focus();
     }
 
-    function wooprint_fetch_and_print(orderId) {
+    function receiptjet_fetch_and_print(orderId) {
         $.ajax({
-            url: wooprintAdmin.ajaxUrl,
+            url: receiptjetAdmin.ajaxUrl,
             type: 'POST',
             data: {
-                action: 'wooprint_get_receipt',
+                action: 'receiptjet_get_receipt',
                 order_id: orderId,
-                nonce: wooprintAdmin.nonce
+                nonce: receiptjetAdmin.nonce
             },
             beforeSend: function() {
-                $('.wooprint-print-btn, .wooprint-print-btn-small, .wooprint-print-btn-front').prop('disabled', true);
+                $('.receiptjet-print-btn, .receiptjet-print-btn-small, .receiptjet-print-btn-front').prop('disabled', true);
             },
             success: function(response) {
                 if (response.success && response.data.html) {
-                    wooprint_open_print_window(response.data.html);
+                    receiptjet_open_print_window(response.data.html);
                 } else {
-                    alert(wooprintAdmin.label.error);
+                    alert(receiptjetAdmin.label.error);
                 }
             },
             error: function() {
-                alert(wooprintAdmin.label.error);
+                alert(receiptjetAdmin.label.error);
             },
             complete: function() {
-                $('.wooprint-print-btn, .wooprint-print-btn-small, .wooprint-print-btn-front').prop('disabled', false);
+                $('.receiptjet-print-btn, .receiptjet-print-btn-small, .receiptjet-print-btn-front').prop('disabled', false);
             }
         });
     }
 
-    function wooprint_fetch_and_preview(orderId) {
+    function receiptjet_fetch_and_preview(orderId) {
         $.ajax({
-            url: wooprintAdmin.ajaxUrl,
+            url: receiptjetAdmin.ajaxUrl,
             type: 'POST',
             data: {
-                action: 'wooprint_get_receipt',
+                action: 'receiptjet_get_receipt',
                 order_id: orderId,
-                nonce: wooprintAdmin.nonce
+                nonce: receiptjetAdmin.nonce
             },
             success: function(response) {
                 if (response.success && response.data.html) {
@@ -64,23 +64,23 @@
         });
     }
 
-    $(document).on('click', '.wooprint-print-btn, .wooprint-print-btn-small, .wooprint-print-btn-front', function(e) {
+    $(document).on('click', '.receiptjet-print-btn, .receiptjet-print-btn-small, .receiptjet-print-btn-front', function(e) {
         e.preventDefault();
         var orderId = $(this).data('order-id');
         if (orderId) {
-            wooprint_fetch_and_print(orderId);
+            receiptjet_fetch_and_print(orderId);
         }
     });
 
-    $(document).on('click', '.wooprint-preview-btn', function(e) {
+    $(document).on('click', '.receiptjet-preview-btn', function(e) {
         e.preventDefault();
         var orderId = $(this).data('order-id');
         if (orderId) {
-            wooprint_fetch_and_preview(orderId);
+            receiptjet_fetch_and_preview(orderId);
         }
     });
 
-    var $bulkPrintBtn = $('#wooprint-bulk-print-btn');
+    var $bulkPrintBtn = $('#receiptjet-bulk-print-btn');
     if ($bulkPrintBtn.length) {
         $bulkPrintBtn.on('click', function(e) {
             e.preventDefault();
@@ -88,54 +88,54 @@
             if (!ids || !ids.length) return;
 
             $.ajax({
-                url: wooprintAdmin.ajaxUrl,
+                url: receiptjetAdmin.ajaxUrl,
                 type: 'POST',
                 data: {
-                    action: 'wooprint_get_bulk_receipts',
+                    action: 'receiptjet_get_bulk_receipts',
                     order_ids: ids,
-                    nonce: wooprintAdmin.nonce
+                    nonce: receiptjetAdmin.nonce
                 },
                 success: function(response) {
                     if (response.success && response.data.html) {
-                        wooprint_open_print_window(response.data.html);
+                        receiptjet_open_print_window(response.data.html);
                     } else {
-                        alert(wooprintAdmin.label.error);
+                        alert(receiptjetAdmin.label.error);
                     }
                 },
                 error: function() {
-                    alert(wooprintAdmin.label.error);
+                    alert(receiptjetAdmin.label.error);
                 }
             });
         });
     }
 
     var frame;
-    $('#wooprint-upload-header').on('click', function(e) {
+    $('#receiptjet-upload-header').on('click', function(e) {
         e.preventDefault();
         if (frame) {
             frame.open();
             return;
         }
         frame = wp.media({
-            title: wooprintAdmin.mediaTitle || 'Select Logo',
+            title: receiptjetAdmin.mediaTitle || 'Select Logo',
             multiple: false,
             library: { type: 'image' }
         });
         frame.on('select', function() {
             var attachment = frame.state().get('selection').first().toJSON();
-            $('#wooprint_header_image').val(attachment.id);
-            $('#wooprint-header-preview').html(
+            $('#receiptjet_header_image').val(attachment.id);
+            $('#receiptjet-header-preview').html(
                 '<img src="' + attachment.url + '" style="max-width:200px;height:auto;display:block;margin-bottom:8px;">'
             );
-            $('#wooprint-remove-header').show();
+            $('#receiptjet-remove-header').show();
         });
         frame.open();
     });
 
-    $('#wooprint-remove-header').on('click', function(e) {
+    $('#receiptjet-remove-header').on('click', function(e) {
         e.preventDefault();
-        $('#wooprint_header_image').val('');
-        $('#wooprint-header-preview').empty();
+        $('#receiptjet_header_image').val('');
+        $('#receiptjet-header-preview').empty();
         $(this).hide();
     });
 
@@ -143,7 +143,7 @@
         items: 'tr:not(.no-items)',
         cursor: 'grab',
         axis: 'y',
-        handle: '.wooprint-drag-handle',
+        handle: '.receiptjet-drag-handle',
         placeholder: 'ui-sortable-placeholder',
         update: function() {
             var ids = [];
@@ -151,14 +151,14 @@
                 var id = jQuery(this).attr('id').replace('post-', '');
                 if (id) ids.push(parseInt(id));
             });
-            if (ids.length && typeof wooprintAdmin !== 'undefined') {
+            if (ids.length && typeof receiptjetAdmin !== 'undefined') {
                 jQuery.ajax({
-                    url: wooprintAdmin.ajaxUrl,
+                    url: receiptjetAdmin.ajaxUrl,
                     type: 'POST',
                     data: {
-                        action: 'wooprint_save_rule_order',
+                        action: 'receiptjet_save_rule_order',
                         rule_ids: ids,
-                        nonce: wooprintAdmin.nonce
+                        nonce: receiptjetAdmin.nonce
                     }
                 });
             }

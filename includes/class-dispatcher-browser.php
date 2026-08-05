@@ -1,7 +1,7 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 
-class WooPrint_Dispatcher_Browser extends WooPrint_Dispatcher {
+class ReceiptJet_Dispatcher_Browser extends ReceiptJet_Dispatcher {
 
     public function dispatch( $job ) {
         $html = $this->get_receipt_html( $job->order_id );
