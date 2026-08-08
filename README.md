@@ -17,6 +17,7 @@
 - 📦 **WordPress.org:** [wordpress.org/plugins/receiptjet](https://wordpress.org/plugins/receiptjet)
 - ⭐ **PRO Version:** [studioimmens.com/receiptjet-pro](https://studioimmens.com/receiptjet-pro)
 - 💬 **Support:** [info@studioimmens.com](mailto:info@studioimmens.com)
+- 📖 **Documentazione:** [docs.studioimmens.com/receiptjet](https://docs.studioimmens.com/receiptjet/)
 
 ---
 
