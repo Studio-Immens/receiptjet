@@ -119,6 +119,7 @@ class ReceiptJet_Renderer {
         if ( file_exists( get_stylesheet_directory() . '/receiptjet/receipt.php' ) ) {
             $template = get_stylesheet_directory() . '/receiptjet/receipt.php';
         }
+        $template = apply_filters( 'receiptjet_template_path', $template, $data, $settings );
         include $template;
     }
 

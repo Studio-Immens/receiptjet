@@ -12,7 +12,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 ?>
-<div id="WOP_Receipt">
+<div id="receiptjet-receipt">
     <button class="no-print receiptjet-print-action" onclick="window.print()">
         <?php esc_html_e( 'Print', 'receiptjet' ); ?>
     </button>
