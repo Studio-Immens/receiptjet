@@ -145,12 +145,34 @@ class ReceiptJet_Printer {
             return;
         }
 
-        update_post_meta( $post_id, '_receiptjet_connection', sanitize_text_field( wp_unslash( $_POST['receiptjet_connection'] ?? 'browser' ) ) );
-        update_post_meta( $post_id, '_receiptjet_paper_width', sanitize_text_field( wp_unslash( $_POST['receiptjet_paper_width'] ?? '80mm' ) ) );
-        update_post_meta( $post_id, '_receiptjet_auto_print', isset( $_POST['receiptjet_auto_print'] ) ? 'yes' : 'no' );
-        update_post_meta( $post_id, '_receiptjet_copies', absint( $_POST['receiptjet_copies'] ?? 1 ) );
+        // Difesa in profondità: WordPress verifica già edit_post sul CPT, ma il
+        // controllo esplicito evita scritture se il CPT venisse reso pubblico o
+        // registrato con capability diverse in futuro.
+        if ( ! current_user_can( 'edit_post', $post_id ) ) {
+            return;
+        }
 
-        $users = isset( $_POST['receiptjet_assigned_users'] ) ? array_map( 'absint', $_POST['receiptjet_assigned_users'] ) : array();
+        // Valori a whitelist: il select accetta solo 58mm/80mm, ma il meta era
+        // salvato con qualunque stringa inviata via POST.
+        $paper = isset( $_POST['receiptjet_paper_width'] ) ? sanitize_text_field( wp_unslash( $_POST['receiptjet_paper_width'] ) ) : '80mm';
+        if ( ! in_array( $paper, array( '58mm', '80mm' ), true ) ) {
+            $paper = '80mm';
+        }
+
+        $connection = isset( $_POST['receiptjet_connection'] ) ? sanitize_text_field( wp_unslash( $_POST['receiptjet_connection'] ) ) : 'browser';
+        if ( ! in_array( $connection, array( 'browser' ), true ) ) {
+            $connection = 'browser';
+        }
+
+        $copies = isset( $_POST['receiptjet_copies'] ) ? absint( $_POST['receiptjet_copies'] ) : 1;
+        $copies = max( 1, min( 10, $copies ) );
+
+        update_post_meta( $post_id, '_receiptjet_connection', $connection );
+        update_post_meta( $post_id, '_receiptjet_paper_width', $paper );
+        update_post_meta( $post_id, '_receiptjet_auto_print', isset( $_POST['receiptjet_auto_print'] ) ? 'yes' : 'no' );
+        update_post_meta( $post_id, '_receiptjet_copies', $copies );
+
+        $users = isset( $_POST['receiptjet_assigned_users'] ) ? array_map( 'absint', (array) $_POST['receiptjet_assigned_users'] ) : array();
         update_post_meta( $post_id, '_receiptjet_assigned_users', $users );
     }
 

@@ -4,7 +4,7 @@ Tags: woocommerce receipt, pos receipt, thermal printer, order print, receipt pr
 Requires at least: 5.8
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Requires Plugins: woocommerce
@@ -95,6 +95,10 @@ Yes. ReceiptJet integrates with Studio Immens Quick Order for complete restauran
 5. Print rules configuration for auto-printing
 
 == Changelog ==
+
+= 1.0.4 =
+* Security: printer settings metabox now verifies edit_post before saving and validates paper width, connection type and copy count against their allowed values. Previously any posted string was stored as the paper width.
+* Security: copies are clamped to the 1-10 range declared by the form.
 
 = 1.0.1 =
 * Fixed: Uninstall cleanup now removes queue table, posts, and post meta
