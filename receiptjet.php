@@ -8,7 +8,7 @@
  * Plugin Name:       ReceiptJet - POS Receipt & Thermal Printer for WooCommerce
  * Plugin URI:        https://studioimmens.com/receiptjet
  * Description:       Generate professional, customizable POS receipts for WooCommerce orders. Perfect for retail stores, restaurants, and thermal printers.
- * Version:           1.0.4
+ * Version:           1.0.5
  * Author:            Studio Immens
  * Author URI:        https://studioimmens.com
  * Text Domain:       receiptjet
