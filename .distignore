@@ -1,4 +1,4 @@
-.git
+﻿.git
 .github
 .gitignore
 .gitattributes
@@ -11,3 +11,12 @@ vendor
 .DS_Store
 Thumbs.db
 *.log
+
+# --- Esclusioni di distribuzione (aggiunte automaticamente) ---
+# Impediscono che documentazione interna e file di sviluppo finiscano
+# nello zip scaricato dai clienti. Vedi tools/dist/README.md
+.superpowers
+.opencode
+docs
+*.bak
+*.po
